@@ -3,7 +3,7 @@ The goal of this exercise is to use some common commands to manipulate text file
 1\. Go to your home directory.  
 2\. Make a new directory called `exercise1`.  
 3\. Go to the new directory.  
-4\. Copy a file from `/home/eric/exercise1/ex1.txt` into your `exercise1` directory.  
+4\. Copy a file from `/work/eeg2016/exercise1/ex1.txt` into your `exercise1` directory.  
 5\. Preview the file `ex1.txt`.
 
 When you preview it, you see that it is a FASTA-like file where each line has an identifier and a DNA sequence separated by a tab character:
