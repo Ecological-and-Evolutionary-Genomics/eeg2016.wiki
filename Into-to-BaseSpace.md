@@ -1,5 +1,5 @@
 * Go to [Basespace](http://www.basespace.com)
-* Register for an account
+* Register for an account and login
 * Go to `Public Data`
 * Search for `Leptospira` and `Import` the project
 * Go to `Projects` -> `MiSeq: Shotgun Metagenomics (Leptospira)`
@@ -9,3 +9,4 @@
         cd ~/Downloads
         gunzip SRR1145846_S1_L001_R1_001.fastq.gz
         less SRR1145846_S1_L001_R1_001.fastq
+* 
