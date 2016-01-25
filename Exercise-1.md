@@ -25,8 +25,8 @@ The syntax to read `file.txt` line by line and do something with each line is sh
       echo "" >> newfile.txt
     done < file.txt
 
-8\. Use the construction above to output each line of `seqs.sort.fa` two times, with each line separated by a blank line, and save everything to a new file called `seqs.sort.dup.fa`.  
-9\. Output the non-blank lines from `seqs.sort.dup.fa` and dereplicate them into a new file called `seqs.sort.uniq.fa`.  
-10\. Count the number of unique DNA sequences in the file `seqs.sort.uniq.fa` and output the value to a file in your home directory called `answer.txt`.  
+8\. Use the construction above to output each line of `seqs.sort.fa` two times, with each line separated by a blank line, and save everything to a new file called `seqs.dup.fa`.  
+9\. Output the non-blank lines from `seqs.dup.fa` and dereplicate them into a new file called `seqs.uniq.fa`.  
+10\. Count the number of unique DNA sequences in the file `seqs.uniq.fa` and output the value to a file in your home directory called `answer.txt`.  
 11\. Delete all of the files that have names beginning with `seqs`.  
 12\. Delete the folder `exercise1` and everything remaining inside of it.  
