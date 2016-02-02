@@ -31,4 +31,8 @@ You will use the data you downloaded during the [[Intro to Basespace | Jan-25---
     >EAS54_6_R1_2_1_540_792  
     TTGGCAGGCCAAGGCCGATGGATCA  
 
-4\. Commit your script to your repository (should be named exercise2/FirstName.sh), then submit it as a pull request .
+4\. Commit your script to your repository (should be named `exercise2/FirstName.sh`), then submit it as a pull request.
+
+5\. If you run into trouble, look in the [[Exercise 2|https://github.com/rec3141/eeg2016/tree/master/exercise2]] repository for other solutions.
+
+6\. Run your solution or an existing solution on the [[test data|Jan-25---Into-to-BaseSpace]]. Submit the result of `head -n 100` when run on the converted FASTQ file to your repo as `exercise2/FirstName.fa`
