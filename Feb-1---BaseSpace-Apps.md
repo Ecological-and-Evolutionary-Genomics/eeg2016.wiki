@@ -15,6 +15,7 @@ Running an App
 * Add an output string e.g. `-qc`
 * Under `Sub-Sampling` -> `Maximum number of FASTQ entries to keep` choose 10,000
 * Click `I acknowledge...`
+* The app will then start running. Depending on which app you're using, this may take anywhere from a few minutes to a few hours
 
 Downloading data
 * Click `Projects`
