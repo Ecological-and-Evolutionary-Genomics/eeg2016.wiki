@@ -13,8 +13,9 @@ Running an App
 * Click `New...`, make a new project named `EEG2016`, and select the project
 * Click `Confirm`
 * Add an output string e.g. `-qc`
-* Under `Sub-Sampling` -> `Maximum number of FASTQ entries to keep` choose 10,000
+* Under `Sub-Sampling` -> `Maximum number of FASTQ entries to keep` input 10000
 * Click `I acknowledge...`
+* Click `continue` at top of page
 * The app will then start running. Depending on which app you're using, this may take anywhere from a few minutes to a few hours
 
 Downloading data
