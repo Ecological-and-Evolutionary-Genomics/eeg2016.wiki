@@ -1,5 +1,4 @@
 ## Setup
-* Download the FASTQ Toolkit subsampled data from the [[BaseSpace Apps|Feb-1---BaseSpace-Apps]] exercise into a new folder e.g. `mkdir ~/exercise3`  
 
 * Update mothur (default sudo password is 'manager')
 
@@ -8,12 +7,15 @@
         cd mothur
         sudo cp mothur /usr/bin/mothur
         sudo cp uchime /usr/bin/uchime
-        cp mothur ~/exercise3/
         cd ~/exercise3
+        mv mothur mothur-source
+        mv mothur-source/mothur ./mothur
+        cp mothur ~/exercise3/
 
 * Download Schloss Lab data
         wget http://www.mothur.org/w/images/d/d6/MiSeqSOPData.zip
         unzip MiSeqSOPData.zip
+        cp ./MiSeq_SOP/F3D0* ./
 
 * Download SILVA bacterial database
         wget http://www.mothur.org/w/images/9/98/Silva.bacteria.zip
@@ -27,13 +29,46 @@
 ## Phylotyping
 **Identifying reads by comparing them to a database of known sequences**
 
-- make a new file called `exercise3.files` to hold the names of our fastq files.  
-        ex3       Alum-Rock-Cave_S3_L001_R1_001.fastq     Alum-Rock-Cave_S3_L001_R2_001.fastq
+- make a new file called `stability.files` to hold the names of our fastq files.  
+        F3D0	F3D0_S188_L001_R1_001.fastq	F3D0_S188_L001_R2_001.fastq
 
 - run the mothur command line interface `./mothur`
-- reduce error by creating contigs from your forward and reverse reads. the more they overlap the better
-        make.contigs(file=ex3.files)
+
+- reduce error by creating contigs from your forward and reverse reads. the more they overlap the better.
+        make.contigs(file=stability.files)
+
+- this outputs several files  
+        stability.trim.contigs.fasta   # trimmed contigs in fasta format
+        stability.trim.contigs.qual    # base by base quality calls on contigs
+        stability.contigs.report       # combined sequence report
+        stability.scrap.contigs.fasta  # contigs not passing quality controls
+        stability.scrap.contigs.qual   # quality calls on bad contigs
+        stability.contigs.groups       # group membership of each new contig
+
+- summarize the output contigs  
+        summary.seqs(fasta=stability.trim.contigs.fasta)
+
+- trim sequences that don't match expected lenghts
+        screen.seqs(fasta=stability.trim.contigs.fasta, maxambig=0, maxlength=275)
+
+- output files
+        stability.trim.contigs.good.fasta # good contigs
+        stability.trim.contigs.bad.accnos # accession numbers for bad contigs
+
+- show `current` files... you can use these as shortcuts for writing the full file name
+        get.current()
+
+- it is computationally wasteful to work with identical sequences, so get rid of them (mothur will remember that they exist)
+        unique.seqs(fasta=stability.trim.contigs.good.fasta)
+
+- count up the sequences to make future calculations easier. "generate a table where the rows are the names of the unique seqeunces and the columns are the names of the groups. The table is then filled with the number of times each unique sequence shows up in each group."  
+        count.seqs(name=stability.trim.contigs.good.names)
+
+- summarize again
+        summary.seqs(count=stability.trim.contigs.good.count_table)
+
+- we want a good database to align our sequences to
+        pcr.seqs(fasta=silva.bacteria.fasta, start=11894, end=25319, keepdots=F)
 
 
-    make.contigs(file=stability.files, processors=8)
 
