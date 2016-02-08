@@ -20,6 +20,7 @@
 * Download SILVA bacterial database
         wget http://www.mothur.org/w/images/9/98/Silva.bacteria.zip
         unzip Silva.bacteria.zip
+        ln silva.bacteria/silva.bacteria.fasta ./  #makes a hard link to the same file to avoid wasting space
 
 * Download RDP training set formatted for mothur
         wget http://www.mothur.org/w/images/5/59/Trainset9_032012.pds.zip
@@ -67,8 +68,26 @@
 - summarize again
         summary.seqs(count=stability.trim.contigs.good.count_table)
 
-- we want a good database to align our sequences to
+- we want a good database to align our sequences to, the smaller the better. this will output a trimmed database starting with a full-length 16S database. if you have your primer sequences you can make your own database. here we use the start and end positions for the primers used by the Schloss lab.
         pcr.seqs(fasta=silva.bacteria.fasta, start=11894, end=25319, keepdots=F)
+
+- rename the output database
+        system(mv silva.bacteria.pcr.fasta silva.v4.fasta)
+
+- summarize
+        summary.seqs(fasta=silva.v4.fasta)
+
+- let's align our sequences to the database
+         align.seqs(fasta=stability.trim.contigs.good.unique.fasta, reference=silva.v4.fasta)
+
+- summarize
+        summary.seqs(fasta=stability.trim.contigs.good.unique.align, count=stability.trim.contigs.good.count_table)
+
+- clean up
+        screen.seqs(fasta=stability.trim.contigs.good.unique.align, count=stability.trim.contigs.good.count_table, summary=stability.trim.contigs.good.unique.summary, start=1968, end=11550, maxhomop=8)
+
+- summarize
+        summary.seqs(fasta=current, count=current)
 
 
 
