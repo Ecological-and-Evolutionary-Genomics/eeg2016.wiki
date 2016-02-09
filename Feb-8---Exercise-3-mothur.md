@@ -2,11 +2,13 @@
 
 * Update mothur (default sudo password is 'manager')
 
+        mkdir ~/exercise3
+        cd ~/exercise3
         wget https://github.com/mothur/mothur/releases/download/v1.36.1/Mothur.linux_64.zip
         unzip Mothur.linux_64.zip
         cd mothur
-        sudo cp mothur /usr/bin/mothur
-        sudo cp uchime /usr/bin/uchime
+#        sudo cp mothur /usr/bin/mothur #this overwrites the built-in mothur
+#        sudo cp uchime /usr/bin/uchime #this overwrites the built-in uchime
         cd ~/exercise3
         mv mothur mothur-source
         mv mothur-source/mothur ./mothur
