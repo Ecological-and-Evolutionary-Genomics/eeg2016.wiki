@@ -1,5 +1,7 @@
 ## Setup
 
+* This tutorial follows the basic [Schloss Lab MiSeq Standard Operating Procedures Tutorial](http://www.mothur.org/wiki/MiSeq_SOP) with some typo corrections. Follow along there for more details about each command. For help with any command, use the mothur website or type the command with 'help' e.g. `make.contigs(help)`. This tutorial only uses one sample and does not make use of 'groups', see the SOP for more details on running multiple samples simultaneously.
+
 * Update mothur (default sudo password is 'manager')
 
         mkdir ~/exercise3
@@ -73,10 +75,10 @@ BUG ALERT
 
         screen.seqs(fasta=stability.trim.contigs.fasta, maxambig=0, maxlength=275)
 
-- output files  
+- the output files from screen.seqs:  
 
-        stability.trim.contigs.good.fasta # good contigs
-        stability.trim.contigs.bad.accnos # accession numbers for bad contigs
+        stability.trim.contigs.good.fasta   # good contigs
+        stability.trim.contigs.bad.accnos   # accession numbers for bad contigs
 
 - show `current` files... you can use these as shortcuts for writing the full file name  
 
@@ -86,7 +88,7 @@ BUG ALERT
 
         unique.seqs(fasta=stability.trim.contigs.good.fasta)
 
-- count up the sequences to make future calculations easier. "generate a table where the rows are the names of the unique seqeunces and the columns are the names of the groups. The table is then filled with the number of times each unique sequence shows up in each group."  
+- count up the sequences to make future calculations easier. "generate a table where the rows are the names of the unique sequences and the columns are the names of the groups. The table is then filled with the number of times each unique sequence shows up in each group."  
 
         count.seqs(name=stability.trim.contigs.good.names)
 
@@ -98,7 +100,7 @@ BUG ALERT
 
         pcr.seqs(fasta=silva.bacteria.fasta, start=11894, end=25319, keepdots=F)
 
-- rename the output database  
+- rename the output database using the system command `mv` 
 
         system(mv silva.bacteria.pcr.fasta silva.v4.fasta)
 
@@ -138,9 +140,11 @@ BUG ALERT
         chimera.uchime(fasta=stability.trim.contigs.good.unique.good.filter.unique.precluster.fasta, count=stability.trim.contigs.good.unique.good.filter.unique.precluster.count_table, dereplicate=t)
         remove.seqs(fasta=stability.trim.contigs.good.unique.good.filter.unique.precluster.fasta, accnos=stability.trim.contigs.good.unique.good.filter.unique.precluster.uchime.accnos)
 
-- classify sequences  
+- classify sequences using the RDP training set downloaded earlier. The cutoff of 80 selects only the best matches. If doing phylotyping prior to OTU clustering it is probably a good idea to set this much lower to catch all of the matches.
 
         classify.seqs(fasta=stability.trim.contigs.good.unique.good.filter.unique.precluster.pick.fasta, count=stability.trim.contigs.good.unique.good.filter.unique.precluster.uchime.pick.count_table, reference=trainset9_032012.pds.fasta, taxonomy=trainset9_032012.pds.tax, cutoff=80)
+
+- upload the summary file (stability.trim.contigs.good.unique.good.filter.unique.precluster.pick.pds.wang.tax.summary) to github under `exercse3` as `NAME.tax.summary`
 
 
 
