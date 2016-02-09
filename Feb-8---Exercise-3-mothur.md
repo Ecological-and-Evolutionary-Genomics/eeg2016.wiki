@@ -12,17 +12,20 @@
         mv mothur-source/mothur ./mothur
         cp mothur ~/exercise3/
 
-* Download Schloss Lab data
+* Download Schloss Lab data  
+
         wget http://www.mothur.org/w/images/d/d6/MiSeqSOPData.zip
         unzip MiSeqSOPData.zip
         cp ./MiSeq_SOP/F3D0* ./
 
-* Download SILVA bacterial database
+* Download SILVA bacterial database  
+
         wget http://www.mothur.org/w/images/9/98/Silva.bacteria.zip
         unzip Silva.bacteria.zip
         ln silva.bacteria/silva.bacteria.fasta ./  #makes a hard link to the same file to avoid wasting space
 
-* Download RDP training set formatted for mothur
+* Download RDP training set formatted for mothur  
+
         wget http://www.mothur.org/w/images/5/59/Trainset9_032012.pds.zip
         unzip Trainset9_032012.pds.zip
 
@@ -35,10 +38,12 @@
 
 - run the mothur command line interface `./mothur`
 
-- reduce error by creating contigs from your forward and reverse reads. the more they overlap the better.
+- reduce error by creating contigs from your forward and reverse reads. the more they overlap the better.  
+
         make.contigs(file=stability.files)
 
 - this outputs several files  
+
         stability.trim.contigs.fasta   # trimmed contigs in fasta format
         stability.trim.contigs.qual    # base by base quality calls on contigs
         stability.contigs.report       # combined sequence report
@@ -47,47 +52,91 @@
         stability.contigs.groups       # group membership of each new contig
 
 - summarize the output contigs  
+
         summary.seqs(fasta=stability.trim.contigs.fasta)
 
-- trim sequences that don't match expected lenghts
+- trim sequences that don't match expected lengths  
+
         screen.seqs(fasta=stability.trim.contigs.fasta, maxambig=0, maxlength=275)
 
-- output files
+- output files  
+
         stability.trim.contigs.good.fasta # good contigs
         stability.trim.contigs.bad.accnos # accession numbers for bad contigs
 
-- show `current` files... you can use these as shortcuts for writing the full file name
+- show `current` files... you can use these as shortcuts for writing the full file name  
+
         get.current()
 
-- it is computationally wasteful to work with identical sequences, so get rid of them (mothur will remember that they exist)
+- it is computationally wasteful to work with identical sequences, so get rid of them (mothur will remember that they exist)  
+
         unique.seqs(fasta=stability.trim.contigs.good.fasta)
 
 - count up the sequences to make future calculations easier. "generate a table where the rows are the names of the unique seqeunces and the columns are the names of the groups. The table is then filled with the number of times each unique sequence shows up in each group."  
+
         count.seqs(name=stability.trim.contigs.good.names)
 
-- summarize again
+- edit count table to work around bug, remove the last line which has been duplicated
+
+        pico stability.trim.contigs.good.count_table
+
+- summarize again  
+
         summary.seqs(count=stability.trim.contigs.good.count_table)
 
-- we want a good database to align our sequences to, the smaller the better. this will output a trimmed database starting with a full-length 16S database. if you have your primer sequences you can make your own database. here we use the start and end positions for the primers used by the Schloss lab.
+- we want a good database to align our sequences to, the smaller the better. this will output a trimmed database starting with a full-length 16S database. if you have your primer sequences you can make your own database. here we use the start and end positions for the primers used by the Schloss lab.  
+
         pcr.seqs(fasta=silva.bacteria.fasta, start=11894, end=25319, keepdots=F)
 
-- rename the output database
+- rename the output database  
+
         system(mv silva.bacteria.pcr.fasta silva.v4.fasta)
 
-- summarize
+- summarize  
+
         summary.seqs(fasta=silva.v4.fasta)
 
-- let's align our sequences to the database
+- let's align our sequences to the database  
+
          align.seqs(fasta=stability.trim.contigs.good.unique.fasta, reference=silva.v4.fasta)
 
-- summarize
+- summarize  
+
         summary.seqs(fasta=stability.trim.contigs.good.unique.align, count=stability.trim.contigs.good.count_table)
 
-- clean up
+- clean up  
+
         screen.seqs(fasta=stability.trim.contigs.good.unique.align, count=stability.trim.contigs.good.count_table, summary=stability.trim.contigs.good.unique.summary, start=1968, end=11550, maxhomop=8)
 
 - summarize
         summary.seqs(fasta=current, count=current)
+
+- filter sequences to remove any bases that don't match the reference database
+
+        filter.seqs(fasta=stability.trim.contigs.good.unique.good.align, vertical=T, trump=.)
+
+- filter to remove duplicated sequences again
+
+        unique.seqs(fasta=stability.trim.contigs.good.unique.good.filter.fasta, count=stability.trim.contigs.good.good.count_table)
+
+- precluster sequences to remove some sequencing error  
+
+        pre.cluster(fasta=stability.trim.contigs.good.unique.good.filter.unique.fasta, count=stability.trim.contigs.good.unique.good.filter.count_table, diffs=2)
+
+- remove chimeras  
+
+        chimera.uchime(fasta=stability.trim.contigs.good.unique.good.filter.unique.precluster.fasta, count=stability.trim.contigs.good.unique.good.filter.unique.precluster.count_table, dereplicate=t)
+        remove.seqs(fasta=stability.trim.contigs.good.unique.good.filter.unique.precluster.fasta, accnos=stability.trim.contigs.good.unique.good.filter.unique.precluster.uchime.accnos)
+
+- classify sequences  
+
+        classify.seqs(fasta=stability.trim.contigs.good.unique.good.filter.unique.precluster.pick.fasta, count=stability.trim.contigs.good.unique.good.filter.unique.precluster.uchime.pick.count_table, reference=trainset9_032012.pds.fasta, taxonomy=trainset9_032012.pds.tax, cutoff=80)
+
+
+
+
+
+- 
 
 
 
