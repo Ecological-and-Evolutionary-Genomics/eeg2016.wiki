@@ -43,6 +43,10 @@ BUG ALERT
 
         pico stability.trim.contigs.good.count_table
 
+- Or, simply do  
+
+        uniq stability.trim.contigs.good.count_table > tmp
+        mv tmp uniq stability.trim.contigs.good.count_table
 ---
 
 
