@@ -31,6 +31,18 @@
         wget http://www.mothur.org/w/images/5/59/Trainset9_032012.pds.zip
         unzip Trainset9_032012.pds.zip
 
+---
+BUG ALERT
+- There is a bug in mothur (at least in v1.36.1)... if you get an error that says you have duplicate sequences names in your count_table file, remove the last line which has been duplicated. 
+
+- You can suspend mothur (or any other program) by typing Ctrl-Z. When you want to go back to it, type `fg` for 'foreground'. If you want to leave it in the background, type `bg` for background. PS Don't leave things running in the background that are never going to finish, make sure to close out of them by doing Ctrl-C.
+
+- If you use pico to edit the file, you can type Ctrl-W and then Ctrl-V to go to the last line, then type Ctrl-K to delete it and Ctrl-X to save the file.
+
+        pico stability.trim.contigs.good.count_table
+
+---
+
 
 ## Phylotyping
 **Identifying reads by comparing them to a database of known sequences**
@@ -77,10 +89,6 @@
 - count up the sequences to make future calculations easier. "generate a table where the rows are the names of the unique seqeunces and the columns are the names of the groups. The table is then filled with the number of times each unique sequence shows up in each group."  
 
         count.seqs(name=stability.trim.contigs.good.names)
-
-- edit count table to work around bug, remove the last line which has been duplicated
-
-        pico stability.trim.contigs.good.count_table
 
 - summarize again  
 
@@ -133,12 +141,6 @@
 - classify sequences  
 
         classify.seqs(fasta=stability.trim.contigs.good.unique.good.filter.unique.precluster.pick.fasta, count=stability.trim.contigs.good.unique.good.filter.unique.precluster.uchime.pick.count_table, reference=trainset9_032012.pds.fasta, taxonomy=trainset9_032012.pds.tax, cutoff=80)
-
-
-
-
-
-- 
 
 
 
