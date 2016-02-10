@@ -148,7 +148,7 @@ BUG ALERT
 
         classify.seqs(fasta=stability.trim.contigs.good.unique.good.filter.unique.precluster.pick.fasta, count=stability.trim.contigs.good.unique.good.filter.unique.precluster.uchime.pick.count_table, reference=trainset9_032012.pds.fasta, taxonomy=trainset9_032012.pds.tax, cutoff=80)
 
-- upload the summary file (stability.trim.contigs.good.unique.good.filter.unique.precluster.pick.pds.wang.tax.summary) to github under `exercse3` as `NAME.tax.summary`
+- upload the summary file (stability.trim.contigs.good.unique.good.filter.unique.precluster.pick.pds.wang.tax.summary) to github under `exercise3` as `NAME.tax.summary`
 
 
 
