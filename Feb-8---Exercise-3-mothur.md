@@ -115,12 +115,12 @@ BUG ALERT
 
 - If you use pico to edit the file, you can type Ctrl-W and then Ctrl-V to go to the last line, then type Ctrl-K to delete it and Ctrl-X to save the file.
 
-        pico stability.trim.contigs.good.count_table
+        pico stability.trim.contigs.good.good.count_table
 
 - Or, simply do  
 
-        uniq stability.trim.contigs.good.count_table > tmp
-        mv tmp stability.trim.contigs.good.count_table
+        uniq stability.trim.contigs.good.good.count_table > tmp
+        mv tmp stability.trim.contigs.good.good.count_table
 ---
 
 - summarize  
