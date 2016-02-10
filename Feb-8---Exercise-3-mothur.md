@@ -33,23 +33,6 @@
         wget http://www.mothur.org/w/images/5/59/Trainset9_032012.pds.zip
         unzip Trainset9_032012.pds.zip
 
----
-BUG ALERT
-- There is a bug in mothur (at least in v1.36.1)... if you get an error that says you have duplicate sequences names in your count_table file, remove the last line which has been duplicated. 
-
-- You can suspend mothur (or any other program) by typing Ctrl-Z. When you want to go back to it, type `fg` for 'foreground'. If you want to leave it in the background, type `bg` for background. PS Don't leave things running in the background that are never going to finish, make sure to close out of them by doing Ctrl-C.
-
-- If you use pico to edit the file, you can type Ctrl-W and then Ctrl-V to go to the last line, then type Ctrl-K to delete it and Ctrl-X to save the file.
-
-        pico stability.trim.contigs.good.count_table
-
-- Or, simply do  
-
-        uniq stability.trim.contigs.good.count_table > tmp
-        mv tmp stability.trim.contigs.good.count_table
----
-
-
 ## Phylotyping
 **Identifying reads by comparing them to a database of known sequences**
 
@@ -124,7 +107,24 @@ BUG ALERT
 
         screen.seqs(fasta=stability.trim.contigs.good.unique.align, count=stability.trim.contigs.good.count_table, summary=stability.trim.contigs.good.unique.summary, start=1968, end=11550, maxhomop=8)
 
-- summarize
+---
+BUG ALERT
+- There is a bug in mothur (at least in v1.36.1)... if you get an error that says you have duplicate sequences names in your count_table file, remove the last line which has been duplicated. 
+
+- You can suspend mothur (or any other program) by typing Ctrl-Z. When you want to go back to it, type `fg` for 'foreground'. If you want to leave it in the background, type `bg` for background. PS Don't leave things running in the background that are never going to finish, make sure to close out of them by doing Ctrl-C.
+
+- If you use pico to edit the file, you can type Ctrl-W and then Ctrl-V to go to the last line, then type Ctrl-K to delete it and Ctrl-X to save the file.
+
+        pico stability.trim.contigs.good.count_table
+
+- Or, simply do  
+
+        uniq stability.trim.contigs.good.count_table > tmp
+        mv tmp stability.trim.contigs.good.count_table
+---
+
+- summarize  
+
         summary.seqs(fasta=current, count=current)
 
 - filter sequences to remove any bases that don't match the reference database
