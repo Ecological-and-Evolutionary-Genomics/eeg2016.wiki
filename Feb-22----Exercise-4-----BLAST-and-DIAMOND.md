@@ -19,6 +19,10 @@ The goal of this exercise is to use the command-line BLAST and DIAMOND programs 
         mkdir ~/exercise4
         cd ~/exercise4
 
+        # make a soft link to the metagenomic data from Exercise 2
+
+        ln -s ~/exercise2/SRR1145846_S1_L001_R1_001.fastq ./
+
         # download the Swiss-Prot database by ftp, about 70Mb  
 
         wget ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz  
@@ -97,7 +101,21 @@ There are several different varieties of BLAST for different types of searches:
 
     diamond view -a diamond_output.daa -o diamond_output.csv
 
-##What to do with the files?
+##What now?
 
-cut -f2 diamond_output.csv > diamond_acc.txt
-blastdbcmd -db uniprot_sprot -entry_batch diamond_acc.txt -out diamond_output.txt -outfmt '%t'
+Now that you have the best matches to each query sequence in the Swiss-Prot database, there are many things you can do. The first thing may be to identify the functions of the proteins, or the taxonomy of the best hits to try and infer the taxa present in the metagenome. To get the annotation for each match, use the `Subject seq-id` column as an input into the BLAST program called `blastdbcmd`.
+
+    # cut out the second column and save it into a new file
+
+    cut -f2 diamond_output.csv > diamond_acc.txt
+
+    # run `blastdbcmd` with the -entry_batch command to tell it you'll be giving it a list of accessions
+    # otherwise it expects a single identifier
+    # the -outputfmt flag tells it to output just the annotation for each matching sequence
+    # more details about output formats can be found in `blastdbcmd -help`
+
+    blastdbcmd -db uniprot_sprot -entry_batch diamond_acc.txt -out diamond_output.txt -outfmt '%t'
+
+##Homework
+
+To complete Exercise 4, provide a script that produces a list of all of the proteins in the Swiss-Prot database that have matches in the metagenomic dataset with an e-value of less than 1e-30, along with their annotations. Deposit the script to the github repository under `exercise4`.
