@@ -118,4 +118,4 @@ Now that you have the best matches to each query sequence in the Swiss-Prot data
 
 ##Homework
 
-To complete Exercise 4, provide a script that produces a list of all of the proteins in the Swiss-Prot database that have matches in the metagenomic dataset with an e-value of less than 1e-30, along with their annotations. Deposit the script to the github repository under `exercise4`.
+To complete Exercise 4, provide a script that produces a list of all of the proteins in the Swiss-Prot database that have matches in the metagenomic dataset with an e-value of less than 1e-30, along with their annotations. Deposit the script to the github repository with your name under `exercise4`. I strongly recommend reading the <a href="https://github.com/bbuchfink/diamond">DIAMOND user manual</a> to learn about more the options that are available. 
