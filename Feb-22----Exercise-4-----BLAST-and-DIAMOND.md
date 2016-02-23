@@ -12,17 +12,24 @@ The goal of this exercise is to use the command-line BLAST and DIAMOND programs 
 
 1. What are alternative databases that could be used?  
 
-2. What are the pros and cons of using Swiss-Prot?
+2. What are the pros and cons of using Swiss-Prot versus another database?
+
+        # make a new directory for Exercise 4 and go there
+
+        mkdir ~/exercise4
+        cd ~/exercise4
 
         # download the Swiss-Prot database by ftp, about 70Mb  
+
         wget ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz  
 
         # unzip the file  
+
         gunzip uniprot_sprot.fasta.gz  
 
 ###BLAST
 
-The Basic Local Alignment Search Tool (BLAST, which is among <a href="http://www.nature.com/news/the-top-100-papers-1.16224">the most highly cited papers of all time</a>) is a workhorse amongst biologists because of its usefulness and ease of use. For a few queries, you can use the web interface at <a href="https://blast.ncbi.nlm.nih.gov/Blast.cgi">NCBI-BLAST</a> but for a larger number of sequences it is necessary to search against a local database downloaded to your computer.
+The Basic Local Alignment Search Tool (BLAST, which is among <a href="http://www.nature.com/news/the-top-100-papers-1.16224">the most highly cited papers of all time</a>) is a workhorse amongst biologists because of its usefulness and ease of use. For a few queries, you can use the web interface at <a href="https://blast.ncbi.nlm.nih.gov/Blast.cgi">NCBI-BLAST</a> but for a larger number of sequences it is necessary to search against a local database downloaded to your computer. The BLAST suite is pre-installed on BioLinux.
 
 There are several different varieties of BLAST for different types of searches:  
 1. BLASTN: searches a nucleotide sequence against a nucleotide database  
@@ -30,8 +37,9 @@ There are several different varieties of BLAST for different types of searches:
 3. BLASTX: translates a nucleotide sequence into all 6 frames of reference and searches against a protein database  
 4. TBLASTX: translates a nucleotide sequence into all 6 frames of reference and searches against a nucleotide database that has been translated in all 6 frames of reference  
 
-    # make BLAST database, should take less than a minute
+    # make a BLAST-formatted version of the Swiss-Prot database, should take less than a minute
     # the -parse_seqids flag is necessary if you later want to search the database by sequence identifier (you do)
+
     makeblastdb -in uniprot_sprot.fasta -out uniprot_sprot -dbtype prot -hash_index -parse_seqids  
 
     # BLAST only takes FASTA input so use your FASTQ to FASTA converter from exercise2
@@ -43,31 +51,53 @@ There are several different varieties of BLAST for different types of searches:
     # while 'subject' is a sequence in the reference database
     # the ampersand (&) at the end of the line tells bash to put the command into the background, 
     # the same as doing Ctrl-Z and typing 'bg'. To bring it back into the foreground type 'fg'
+
     blastx -query SRR1145846_S1_L001_R1_001.fasta -db uniprot_sprot -out blastx_output.csv -outfmt 6 &    
 
-    # BLAST can output its results in many different formats
-    # output format #6 is a tab-separated table with the following flags by default:
+    # BLAST can output its results in many different formats, do 'blastx -help' for more options
+    # output format #6 is a tab-separated table with the following selections by default:
     # qseqid, sseqid, pident, length, mismatch, gapopen, qstart, qend, sstart, send, evalue, bitscore
 
-    # Which translate into the following parameters
+    # Which translate into the following parameters:
     # Query Seq-id, Subject Seq-id, Percentage of identical matches, Alignment length, Number of mismatches, ...
     # Number of gap openings, Start of alignment in query, End of alignment in query, Start of alignment in subject, ...
     # End of alignment in subject, Expect value, Bit score
 
-    # Here's an example:
-    # SN100_1_B02LVACXX_1_1101_5714_4288_1_N_0_1      sp|Q9QU30|CAPSD_TTVB1   51.11   45      22      0       149     15      423	467     3e-09   55.5
+    # Here's an example of the output:
+    # SN100_1_B02LVACXX_1_1101_5714_4288_1_N_0_1	sp|Q9QU30|CAPSD_TTVB1	51.11	45	22	0	149	15	423	467	3e-09	55.5
+    # SN100_1_B02LVACXX_1_1101_5714_4288_1_N_0_1	sp|Q0AJ68|TRMB_NITEC	40.00	40	21	1	137	18	168	204	0.28	31.6
+    # SN100_1_B02LVACXX_1_1101_5714_4288_1_N_0_1	sp|P40256|PRIO_PONPY	37.14	35	20	1	116	18	135	169	3.8	28.1
+    # SN100_1_B02LVACXX_1_1101_5714_4288_1_N_0_1	sp|P67986|PRIO_CEREN	32.50	40	25	1	116	3	138	177	4.8	27.7
+    # SN100_1_B02LVACXX_1_1101_5714_4288_1_N_0_1	sp|P67987|PRIO_CEREL	32.50	40	25	1	116	3	138	177	4.8	27.7
+    # SN100_1_B02LVACXX_1_1101_5714_4288_1_N_0_1	sp|B0FYL5|PRIO_VULLA	34.29	35	21	1	116	18	139	173	6.5	27.3
+    # SN100_1_B02LVACXX_1_1101_5714_4288_1_N_0_1	sp|P40258|PRIO_SAISC	34.29	35	21	1	116	18	142	176	6.8	27.3
+    # SN100_1_B02LVACXX_1_1101_5714_4288_1_N_0_1	sp|P79141|PRIO_CAMDR	34.29	35	21	1	116	18	138	172	7.1	27.3
+    # SN100_1_B02LVACXX_1_1101_5714_4288_1_N_0_1	sp|P23907|PRIO_SHEEP	34.29	35	21	1	116	18	138	172	7.8	27.3
+    # SN100_1_B02LVACXX_1_1101_5714_4288_1_N_0_1	sp|P49927|PRIO_PIG	34.29	35	21	1	116	18	139	173	7.9	27.3
 
+##DIAMOND
 
-DIAMOND
+<a href="https://github.com/bbuchfink/diamond">DIAMOND</a> is a program that uses a number of optimizations to make searching against a protein database very quick without reducing the quality very much. It can be up to 20,000 times faster than BLAST.
 
-#make DIAMOND database, should take a minute or two
-diamond makedb --in uniprot_sprot.fasta -d uniprot_sprot
+    # download DIAMOND from github  
 
-#should finish within a couple of minutes
-diamond blastx -d uniprot_sprot -q SRR1145846_S1_L001_R1_001.fastq -a diamond_output &
-diamond view -a diamond_output.daa -o diamond_output.csv
+    wget http://github.com/bbuchfink/diamond/releases/download/v0.7.11/diamond-linux64.tar.gz
+    tar xzf diamond-linux64.tar.gz
 
-USE BLAST TO GET SEQUENCES
+    # make a DIAMOND-formatted version of the Swiss-Prot database, should take a minute or two  
+
+    diamond makedb --in uniprot_sprot.fasta -d uniprot_sprot
+
+    # this is the DIAMOND-equivalent of running BLASTX  
+
+    diamond blastx -d uniprot_sprot -q SRR1145846_S1_L001_R1_001.fastq -a diamond_output
+
+    # DIAMOND outputs its results to its own compressed format
+    # to get results in a BLAST-equivalent format use the `view` command
+
+    diamond view -a diamond_output.daa -o diamond_output.csv
+
+##What to do with the files?
 
 cut -f2 diamond_output.csv > diamond_acc.txt
 blastdbcmd -db uniprot_sprot -entry_batch diamond_acc.txt -out diamond_output.txt -outfmt '%t'
