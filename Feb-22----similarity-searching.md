@@ -6,15 +6,19 @@
 
 Information content of protein versus amino acid sequences: which is larger, 20^x or 4^3x ?
 
+![](http://www.homolog.us/Tutorials/Tut-Img/Set6/1471-2105-13-238-1.jpg)
 
 ## Smith-Waterman
 "The Smith-Waterman algorithm is guaranteed to find the best local alignment with respect to the given scoring for matches, mismatches, and spaces."
 
+Example scoring:
 match = +5
 mismatch = -3
 gap = -4
 
-![](http://www.homolog.us/Tutorials/Tut-Img/Set6/1471-2105-13-238-1.jpg)
+Worked example: http://vlab.amrita.edu/?sub=3&brch=274&sim=1433&cnt=1
+
+![](http://www.hindawi.com/journals/ijrc/2012/752910.fig.003.jpg)
 
 Diagonal means a match, up or sideways means insert gap in one or the other sequence.
 
@@ -24,7 +28,10 @@ For global alignments start at bottom right. For local alignment start at highes
 ### Nucleotide
 ![](http://wiki.engageeducation.org.au/wp-content/uploads/2015/06/600px-Codontable2.gif)
 
-More details on mutation frequencies: http://www.life.umd.edu/labs/delwiche/bsci348s/lec/NTSeqEvol.html
+More details on vagaries of mutation frequencies: http://www.life.umd.edu/labs/delwiche/bsci348s/lec/NTSeqEvol.html
+
+Can often assume equal substitution frequencies and you're not too wrong
+
 
 ### Amino Acid
 BLOSUM matrices with high numbers are designed for comparing closely related sequences, while those with low numbers are designed for comparing distant related sequences. BLOSUM80 uses sequences that were clustered if more than 80% identical.
@@ -35,6 +42,7 @@ PAM Matrices: PAM matrices are calculated by observing the differences in closel
 
 ## BLAST
 "BLAST does not necessarily find the best local alignment, but the algorithm does find reasonable answers quickly."
+
 
 ## DIAMOND
 "DIAMOND is a BLAST-compatible local aligner for mapping protein and translated DNA query sequences against a protein reference database. The speedup over BLAST is up to 20,000 on short reads at a typical sensitivity of 90-99% relative to BLAST depending on the data and settings."
