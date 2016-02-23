@@ -1,0 +1,42 @@
+# Sequence Alignment
+
+![](http://statweb.stanford.edu/~nzhang/345_web/SeqAlign.JPG)
+
+![](https://upload.wikimedia.org/wikipedia/commons/4/4b/Global-local-alignment.png)
+
+Information content of protein versus amino acid sequences: which is larger, 20^x or 4^3x ?
+
+
+## Smith-Waterman
+"The Smith-Waterman algorithm is guaranteed to find the best local alignment with respect to the given scoring for matches, mismatches, and spaces."
+
+match = +5
+mismatch = -3
+gap = -4
+
+![](http://www.homolog.us/Tutorials/Tut-Img/Set6/1471-2105-13-238-1.jpg)
+
+Diagonal means a match, up or sideways means insert gap in one or the other sequence.
+
+For global alignments start at bottom right. For local alignment start at highest score.
+
+## Substitution matrices
+### Nucleotide
+![](http://wiki.engageeducation.org.au/wp-content/uploads/2015/06/600px-Codontable2.gif)
+
+More details on mutation frequencies: http://www.life.umd.edu/labs/delwiche/bsci348s/lec/NTSeqEvol.html
+
+### Amino Acid
+BLOSUM matrices with high numbers are designed for comparing closely related sequences, while those with low numbers are designed for comparing distant related sequences. BLOSUM80 uses sequences that were clustered if more than 80% identical.
+
+![](https://upload.wikimedia.org/wikipedia/commons/5/52/BLOSUM62.gif)
+
+PAM Matrices: PAM matrices are calculated by observing the differences in closely related proteins. One PAM unit (PAM1) specifies one accepted point mutation per 100 amino acid residues, i.e. 1% change and 99% remains as such.
+
+## BLAST
+"BLAST does not necessarily find the best local alignment, but the algorithm does find reasonable answers quickly."
+
+## DIAMOND
+"DIAMOND is a BLAST-compatible local aligner for mapping protein and translated DNA query sequences against a protein reference database. The speedup over BLAST is up to 20,000 on short reads at a typical sensitivity of 90-99% relative to BLAST depending on the data and settings."
+
+![](http://docs.seqan.de/seqan/1.4.2-dox/img/ClusterReduction.png)
