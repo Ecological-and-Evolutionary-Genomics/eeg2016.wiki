@@ -88,18 +88,31 @@ There are several different varieties of BLAST for different types of searches:
     wget http://github.com/bbuchfink/diamond/releases/download/v0.7.11/diamond-linux64.tar.gz
     tar xzf diamond-linux64.tar.gz
 
+    # you can install diamond to a directory in your path, e.g.
+    # sudo cp diamond /usr/bin/diamond
+
+    # or you can add diamond to your PATH variable, e.g.
+    # PATH=$PATH:`pwd`
+
+    # or you need to specify exactly where to call the program by using an absolute or relative path, e.g.
+    # ./diamond
+    # or
+    # ~/exercise/diamond
+    # or
+    # /home/manager/exercise4/diamond
+
     # make a DIAMOND-formatted version of the Swiss-Prot database, should take a minute or two  
 
-    diamond makedb --in uniprot_sprot.fasta -d uniprot_sprot
+    ./diamond makedb --in uniprot_sprot.fasta -d uniprot_sprot
 
     # this is the DIAMOND-equivalent of running BLASTX  
 
-    diamond blastx -d uniprot_sprot -q SRR1145846_S1_L001_R1_001.fastq -a diamond_output
+    ./diamond blastx -d uniprot_sprot -q SRR1145846_S1_L001_R1_001.fastq -a diamond_output
 
     # DIAMOND outputs its results to its own compressed format
     # to get results in a BLAST-equivalent format use the `view` command
 
-    diamond view -a diamond_output.daa -o diamond_output.csv
+    ./diamond view -a diamond_output.daa -o diamond_output.csv
 
 ##What now?
 
