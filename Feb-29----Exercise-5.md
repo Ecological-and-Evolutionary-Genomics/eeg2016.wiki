@@ -5,9 +5,8 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
 1. Download and install kraken
 
         #setup directory
-        cd
-        mkdir exercise5
-        cd exercise5
+        mkdir ~/exercise5
+        cd ~/exercise5
 
         #download from source
         wget https://ccb.jhu.edu/software/kraken/dl/kraken-0.10.5-beta.tgz
@@ -16,6 +15,9 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
         #install kraken
         cd kraken-0.10.5-beta
         ./install-kraken.sh
+
+        # download and install the NCBI taxonomy (1.3 Gb) from within kraken
+        ./kraken-0.10.5-beta/kraken-build --download-taxonomy --db eeg2016
 
 2. Download some genome sequences. There are two major databases that for the most part contain the same stuff but often formatted in different ways. The US version (Genbank/NCBI) is often harder to deal with/less intuitive than the European version (EBI/EMBL), so it's usually good to check out both before deciding which one to incorporate into your analysis.
 
@@ -41,24 +43,83 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
         wget -r -nd -A dna.genome.fa.gz ftp://ftp.ensemblgenomes.org/pub/bacteria/current/fasta/bacteria_0_collection
         gunzip *.gz
 
-        # download the metadata for each bacterial genome available in Ensembl
+        # kraken likes to have its FASTA files a certain way which includes the taxonomy id
+        # genomes downloaded from NCBI already have this taxid built into the header line
+        # but genomes downloaded from Ensembl do not, so we have to add them in
+        # The way we'll do that is:
+        # 1) download the metadata for each bacterial genome available in Ensembl
+        # 2) cut out just the pieces we're interested in: the taxid and the accession (GCA_*)
+        # 3) make a sed script to search and replace each accession with the taxid that kraken wants
+        # 4) run the sed script on each genome to actually do the replacement
+
+        # 1) download the metadata for each bacterial genome available in Ensembl
 
         wget ftp://ftp.ensemblgenomes.org/pub/bacteria/current/species_EnsemblBacteria.txt
 
-3. Make a custom kraken database from your new genome sequences
+        # 2) cut out just the pieces we're interested in: the taxid and the accession (GCA_*) for the genomes we have
+        cut -f4,6 species_EnsemblBacteria.txt | tr '\t' '|' > gi.gca
+        grep '>' *.fa | cut -f4 -d':' | sort | uniq > gca.list
+        grep -f gca.list gi.gca > gi.list
 
-        cd ~/exercise5/
+        # 3) make a sed script to search and replace each accession with the taxid that kraken wants
 
-        # install the NCBI taxonomy (1.3Gb)
-        ./kraken-0.10.5-beta/kraken-build --download-taxonomy --db eeg2016
+        # fyi: for a variable $var, the following shortcuts allow you to split the variable based on a string in bash
+        # ${var#*SubStr}  # will drop begin of string upto first occur of `SubStr`
+        # ${var##*SubStr} # will drop begin of string upto last occur of `SubStr`
+        # ${var%SubStr*}  # will drop part of string from last occur of `SubStr` to the end
+        # ${var%%SubStr*} # will drop part of string from first occur of `SubStr` to the end
 
-        for file in genomes/*.fa
+        while read line; do 
+          gca=${line#*|}
+          gi=${line%|*}
+          printf "s/${gca}/${gca}:gi|${gi}/g\n" >> sub_script.sed
+        done < gi.list
+        printf "s/ /_/g" >> sub_script.sed
+        printf "s/:/|/g" >> sub_script.sed
+
+        # 4) run the sed script on each genome to actually do the replacement
+
+        for fafile in *.fa; do
+          sed -f sub_script.sed $fafile > $fafile.fna
+        done;
+
+3. Now we can make a custom kraken database from our new genome sequences
+
+        cd ~/exercise5
+
+        # add each genome to the genome library
+
+        for file in genomes/*.fna
         do
            ./kraken-0.10.5-beta/kraken-build --add-to-library $file --db eeg2016
         done
 
-4. Run kraken against your custom database
+        # now actually build the database -- at this step, the more RAM the better
+        # you may need to raise the amount available to your biolinux virtual machine
+        # by powering off the virtual machine then adjusting the settings under System->Base Memory
 
-5. Run kraken on BaseSpace against their database
+        # the '--jellyfish-hash-size' switch limits the amount of memory used
+        # but it also limits the size of your final database by limiting the number of k-mers it will store
+        # this will limit the resolution that you can get on your final taxonomy output
+        # here we use a hash size of '10M' (10 million). The full kraken db has 6.9 billion hashes
+        # the genome library we downloaded has 444 million k-mers with k=31
+        # the '--max-db-size' switch limits the amount of RAM that the final database will use when running
+        # in this case we're limiting it to 1 Gb. The full kraken db uses 75 Gb of RAM
+        # the '--work-on-disk' switch limits the RAM usage by using the hard disk to store intermediate files
+        # this can be a lot slower but is sometimes the only way to make it work
+        # the '--minimizer-len' flag adjust the minimizer length, which changes the size requirements of the database
+        # the minimum memory required scales as 8*4^M so M=13 needs >500 Mb, M=14 needs >2 Gb, M=15 needs >8 Gb
+        # the minimizer serves to keep k-mers that are adjacent in query sequences close to each other in the database
+        # which allows Kraken to exploit the CPU cache. Changing the value of M can significantly affect the speed
+        # of Kraken, and neither increasing or decreasing M will guarantee faster or slower speed.
+
+        # it should take about 10 minutes to build
+        ./kraken-0.10.5-beta/kraken-build --build --db eeg2016 --jellyfish-hash-size 10M --max-db-size 1 --work-on-disk --minimizer-len 13
+ 
+4. Run kraken against your custom database (finally!)
+
+        ./kraken-0.10.5-beta/kraken --db eeg2016 ./../exercise2/SRR1145846_S1_L001_R1_001.fastq --output kraken_output.csv
+
+5. Now run kraken on BaseSpace against the MiniKraken database
 
 6. Compare the results
