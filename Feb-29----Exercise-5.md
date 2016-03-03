@@ -74,8 +74,8 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
           gi=${line%|*}
           printf "s/${gca}/${gca}:gi|${gi}/g\n" >> sub_script.sed
         done < gi.list
-        printf "s/ /_/g" >> sub_script.sed
-        printf "s/:/|/g" >> sub_script.sed
+        printf "s/ /_/g\n" >> sub_script.sed
+        printf "s/:/|/g\n" >> sub_script.sed
 
         # 4) run the sed script on each genome to actually do the replacement
 
