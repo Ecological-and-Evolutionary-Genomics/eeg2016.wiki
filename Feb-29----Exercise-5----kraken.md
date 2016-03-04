@@ -121,6 +121,10 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
         ./kraken-0.10.5-beta/kraken --db eeg2016 ./../exercise2/SRR1145846_S1_L001_R1_001.fastq --output kraken_output.csv
         ./kraken-0.10.5-beta/kraken-translate --db eeg2016 kraken_output.csv > kraken_labels.csv
 
+        # once you're sure it worked, you can delete the files associated with the database if you won't be needing them again
+        # ./kraken-0.10.5-beta/kraken-build --clean
+        # rm -rf eeg2016
+
 5. Now run kraken on BaseSpace against the MiniKraken database
 
 6. Compare the results... how many classified versus unclassified? How do the phylogenetic distributions compare? Make pie charts of the diversity to compare the two outputs.
