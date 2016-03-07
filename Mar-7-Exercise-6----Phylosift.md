@@ -1,3 +1,8 @@
+# Phylosift
+
+"PhyloSift is a suite of software tools to conduct phylogenetic analysis of genomes and metagenomes. Using a reference database of protein sequences, PhyloSift can scan new sequences against that database for homologs and identify the phylogenetic relationship of the new sequence to the database sequences. During this procedure, high quality alignments of codon and amino acid sequence are generated."
+
+We will use Phylosift on the metagenome sequences from Exercise 2 to explore the taxonomic diversity of the sample, similar to what we did with kraken. Kraken used exact 31-mer nucleotide matches against a known database to extract taxonomic diversity. Phylosift uses Hidden Markov Models to align unknown amino acid sequences against a database of highly conserved known sequences. The program pplacer is used to infer the phylogenetic position of the unknown sequence with respect to the known taxonomy.
 
         cd
         mkdir exercise6
@@ -18,8 +23,15 @@
 
        ./phylosift_v1.0.1/phylosift all SRR1145846_S1_L001_R1_001.fastq
         
-        
-        
-        
+        # the complete list of file outputs is here: <a href="https://phylosift.wordpress.com/tutorials/phylosift-outputs/">https://phylosift.wordpress.com/tutorials/phylosift-outputs/</a>
+
+        # visualize the results using `guppy` and `Archaeopteryx`
+
+        ./phylosift_v1.0.1/bin/guppy fat –out-dir guppy-out <path to output file pplacer_file.jplace>
+
+## Homework
+
+Upload the `taxasummary.txt` result file to `/exercise6` under your name. Upload another file comparing the results from Phylosift to the two kraken experiments you ran in Exercise 5. How are the results similar or different? Are there any reads that were classified differently by the different methods?
+      
         
         
