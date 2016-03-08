@@ -23,7 +23,7 @@ We will use Phylosift on the metagenome sequences from Exercise 2 to explore the
 
        ./phylosift_v1.0.1/phylosift all SRR1145846_S1_L001_R1_001.fastq
         
-        # the complete list of file outputs is here: <a href="https://phylosift.wordpress.com/tutorials/phylosift-outputs/">https://phylosift.wordpress.com/tutorials/phylosift-outputs/</a>
+the complete list of file outputs is here: <a href="https://phylosift.wordpress.com/tutorials/phylosift-outputs/">https://phylosift.wordpress.com/tutorials/phylosift-outputs/</a>
 
         # visualize the results using `guppy` and `Archaeopteryx`
 
