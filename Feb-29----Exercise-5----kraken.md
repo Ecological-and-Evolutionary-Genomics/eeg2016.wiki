@@ -14,7 +14,7 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
 
         #install kraken
         cd kraken-0.10.5-beta
-        ./install-kraken.sh
+        ./install_kraken.sh ./
 
         # download and install the NCBI taxonomy (1.3 Gb) from within kraken
         ./kraken-0.10.5-beta/kraken-build --download-taxonomy --db eeg2016
