@@ -32,7 +32,6 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
         # here we download the first (of 533) sets of bacterial genomes
 
         wget ftp://ftp.ncbi.nlm.nih.gov/refseq/release/bacteria/bacteria.1.1.genomic.fna.gz
-        gunzip bacteria.1.1.genomics.fna.gz
 
         # download a bunch of complete genome sequences for bacteria from Ensembl
         # Ensembl has their genomes separated by directory
