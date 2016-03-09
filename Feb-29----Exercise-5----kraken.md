@@ -8,6 +8,13 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
         mkdir ~/exercise5
         cd ~/exercise5
 
+        #downgrade jellyfish if necessary
+        jf=`jellyfish --version | cut -f1 -d'.' | cut -f2 -d' '`
+        if [ $jf -gt 1 ]; then 
+          echo "jellyfish version 2 installed, need to downgrade";
+          sudo apt-get install jellyfish=1.1.10-1 
+        fi
+
         #download from source
         wget https://ccb.jhu.edu/software/kraken/dl/kraken-0.10.5-beta.tgz
         tar xvzf kraken-0.10.5-beta.tgz
