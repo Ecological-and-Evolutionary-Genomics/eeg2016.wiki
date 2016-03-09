@@ -39,7 +39,8 @@ This tutorial assumes you are using BioLinux8.
 **Identifying reads by comparing them to a database of known sequences**
 
 - make a new file called `stability.files` to hold the names of our fastq files.  
-        F3D0	F3D0_S188_L001_R1_001.fastq	F3D0_S188_L001_R2_001.fastq
+
+         F3D0	F3D0_S188_L001_R1_001.fastq	F3D0_S188_L001_R2_001.fastq
 
 - run the mothur command line interface `./mothur`
 
