@@ -1,6 +1,6 @@
 ## Setup
 
-* This tutorial follows the basic [Schloss Lab MiSeq Standard Operating Procedures Tutorial](http://www.mothur.org/wiki/MiSeq_SOP) with some typo corrections. Follow along there for more details about each command. For help with any command, use the mothur website or type the command with 'help' e.g. `make.contigs(help)`. This tutorial only uses one sample and does not make use of 'groups', see the SOP for more details on running multiple samples simultaneously.
+* This tutorial follows the basic [Schloss Lab MiSeq Standard Operating Procedures Tutorial](http://www.mothur.org/wiki/MiSeq_SOP). Follow along there for more details about each command. For help with any command, use the mothur website or type the command with 'help' e.g. `make.contigs(help)`. This tutorial only uses one sample and does not make use of 'groups', see the SOP for more details on running multiple samples simultaneously.
 
 This tutorial assumes you are using BioLinux8.
 
