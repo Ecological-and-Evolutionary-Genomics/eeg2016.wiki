@@ -1,0 +1,51 @@
+# Genome Assembly
+
+## The purpose of this exercise is to use the <a href="http://bioinf.spbau.ru/spades">SPAdes genome assembler</a> to de novo assemble a small bacterial genome.
+
+1. Download and install SPAdes in BioLinux. There are often new versions so update often if you use it in your work.
+
+        mkdir ~/exercise7
+        cd ~/exercise7
+
+        wget http://spades.bioinf.spbau.ru/release3.7.1/SPAdes-3.7.1-Linux.tar.gz
+        tar -xzf SPAdes-3.7.1-Linux.tar.gz
+        cd SPAdes-3.7.1-Linux/bin/
+
+2. From within BioLinux, download raw genome sequences from <a href="https://basespace.illumina.com/datacentral">BaseSpace</a>
+    - Find the "MiSeq v3: Nextera Mate Pair (12 Bacterial Samples)" sample under Public Data
+    - Click "<a href="https://basespace.illumina.com/s/BJ9ouO7TUv21">Import</a>" next to the "Project" row
+    - Go to your own <a href="https://basespace.illumina.com/projects">Project Dashboard</a> and find <a href="https://basespace.illumina.com/projects/28192231">the project</a>
+    - Click "<a href="https://basespace.illumina.com/projects/28192231/samples">Samples</a>
+    - Click "<a href="https://basespace.illumina.com/sample/32889880/Hp1-lib2-70x">Hp1-lib2-70x</a>
+    - Select both samples in the lower right and click "Download Selected" or click on each link and follow the link to "download the raw file"
+    - The samples will be downloaded into `~/Downloads` so move them to your `exercise7` folder  
+
+        mv ~/Downloads/Hp1*.gz ~/exercise7/
+
+3. Start SPAdes
+
+        # 'screen' is a program that allows you to easily connect and disconnect to different windows, some of which may be on remote computers. It is nice because even if your connection gets disconnected whatever is happening in the 'screen' does not get cancelled, unlike if you were working in a normal terminal window
+        # the -L flag tells screen to write everything it sees to a log file
+        # to disconnect from the screen type 'Ctrl-a' then 'd'
+        # to reconnect type 'screen -r' at the terminal
+
+        # SPAdes is a program written in python, we'll call it directly from the installation directory
+        # '--careful' tells SPAdes to do error correction. From the manual: "Tries to reduce the number of mismatches and short indels. Also runs MismatchCorrector – a post processing tool, which uses BWA tool (comes with SPAdes)."
+        # '--memory 8' tells SPAdes to use only 8Gb of memory. If you have less, set this lower. If you have more, set it higher.
+        # '--pe1-1' and '--pe1-2' tell SPAdes that these two files belong to the same paired end library (#1) and that the first set of reads is in 'Hp1-lib2_S6_L001_R1_001.fastq.gz' and the second set is in 'Hp1-lib2_S6_L001_R2_001.fastq.gz'
+        # '-o ./spades-run1' tells SPAdes to save the output to a folder in the current directory called 'spades-run1'
+
+        screen -L ./SPAdes-3.7.1-Linux/bin/spades.py --careful --memory 8 --pe1-1 Hp1-lib2_S6_L001_R1_001.fastq.gz --pe1-2 Hp1-lib2_S6_L001_R2_001.fastq.gz -o ./spades-run1
+
+4. Visualize the results with <a href="https://rrwick.github.io/Bandage/">Bandage</a>
+    - Download Bandage  
+
+        wget https://github.com/rrwick/Bandage/releases/download/v0.7.1/Bandage_Ubuntu_14.04_dynamic_v0.7.1.zip
+        unzip Bandage_Ubuntu_14.04_dynamic_v0.7.1.zip
+
+    - Run Bandage
+
+        ./Bandage
+
+    - open the example file, 'sample_LastGraph' and test out the program
+
