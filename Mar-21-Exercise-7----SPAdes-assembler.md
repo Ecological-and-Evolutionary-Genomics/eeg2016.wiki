@@ -1,5 +1,26 @@
 # Genome Assembly
 
+###Terminology
+
+1. Paired-end vs Mate-pair
+
+<img src="http://www.illumina.com/content/dam/illumina-marketing/images/technology/mate-pair-sequencing-figure.gif">
+
+<img src="http://image.slidesharecdn.com/131218assemblybeforeandafter-131220113549-phpapp02/95/assembly-before-and-after-12-638.jpg?cb=1401689658">
+
+
+2. DeBruijn Graph
+
+
+3. Repeat
+
+<img src="http://image.slidesharecdn.com/120920pacbiolaunchseminar-120920085516-phpapp02/95/combining-pacbio-with-short-read-technology-for-improved-de-novo-genome-assembly-19-728.jpg?cb=1357998168">
+
+<img src="http://image.slidesharecdn.com/120920pacbiolaunchseminar-120920085516-phpapp02/95/combining-pacbio-with-short-read-technology-for-improved-de-novo-genome-assembly-12-728.jpg?cb=1357998168">
+
+
+
+### Exercise
 The purpose of this exercise is to use the <a href="http://bioinf.spbau.ru/spades">SPAdes genome assembler</a> to de novo assemble a small bacterial genome.
 
 1. Download and install SPAdes in BioLinux. There are often new versions so update often if you use it in your work.
@@ -48,4 +69,5 @@ The purpose of this exercise is to use the <a href="http://bioinf.spbau.ru/spade
         ./Bandage
 
     - open the example file, 'sample_LastGraph' and test out the program
+    - when SPAdes has finished, load the file '~/exercise7/spades-run1/assembly_graph.fastg'
 
