@@ -1,6 +1,6 @@
 # Genome Assembly
 
-## The purpose of this exercise is to use the <a href="http://bioinf.spbau.ru/spades">SPAdes genome assembler</a> to de novo assemble a small bacterial genome.
+The purpose of this exercise is to use the <a href="http://bioinf.spbau.ru/spades">SPAdes genome assembler</a> to de novo assemble a small bacterial genome.
 
 1. Download and install SPAdes in BioLinux. There are often new versions so update often if you use it in your work.
 
