@@ -9,15 +9,25 @@
 <img src="http://image.slidesharecdn.com/131218assemblybeforeandafter-131220113549-phpapp02/95/assembly-before-and-after-12-638.jpg?cb=1401689658">
 
 
-2. DeBruijn Graph
+2. de Bruijn Graph
 
+<img src="http://genome.cshlp.org/content/20/9/1165/F2.large.jpg">
+
+<img src="http://www.homolog.us/blogs/wp-content/uploads/2011/08/de-bruijn2.png">
 
 3. Repeat
 
-<img src="http://image.slidesharecdn.com/120920pacbiolaunchseminar-120920085516-phpapp02/95/combining-pacbio-with-short-read-technology-for-improved-de-novo-genome-assembly-19-728.jpg?cb=1357998168">
-
 <img src="http://image.slidesharecdn.com/120920pacbiolaunchseminar-120920085516-phpapp02/95/combining-pacbio-with-short-read-technology-for-improved-de-novo-genome-assembly-12-728.jpg?cb=1357998168">
 
+<img src="http://image.slidesharecdn.com/120920pacbiolaunchseminar-120920085516-phpapp02/95/combining-pacbio-with-short-read-technology-for-improved-de-novo-genome-assembly-19-728.jpg?cb=1357998168">
+
+<img src="http://www.nature.com/ng/journal/v44/n2/images_article/ng.1028-F1.jpg">
+
+4. Contig vs Scaffold
+
+<img src="http://image.slidesharecdn.com/bio153microbialgenomics2012-120115100931-phpapp01/95/bio153-microbial-genomics-2012-25-728.jpg?cb=1326624914">
+
+<img src="http://image.slidesharecdn.com/bm405slides-151209133055-lva1-app6891/95/microbial-genomics-and-bioinformatics-bm405-2015-80-638.jpg?cb=1449668020">
 
 
 ### Exercise
@@ -61,13 +71,13 @@ The purpose of this exercise is to use the <a href="http://bioinf.spbau.ru/spade
 4. Visualize the results with <a href="https://rrwick.github.io/Bandage/">Bandage</a>
     - Download Bandage  
 
-        wget https://github.com/rrwick/Bandage/releases/download/v0.7.1/Bandage_Ubuntu_14.04_dynamic_v0.7.1.zip
-        unzip Bandage_Ubuntu_14.04_dynamic_v0.7.1.zip
+            wget https://github.com/rrwick/Bandage/releases/download/v0.7.1/Bandage_Ubuntu_14.04_dynamic_v0.7.1.zip
+            unzip Bandage_Ubuntu_14.04_dynamic_v0.7.1.zip
 
-    - Run Bandage
+    - Run Bandage  
 
-        ./Bandage
+            ./Bandage
 
     - open the example file, 'sample_LastGraph' and test out the program
     - when SPAdes has finished, load the file '~/exercise7/spades-run1/assembly_graph.fastg'
-
+    - use the built-in BLAST function to find out what some of the repeat elements are
