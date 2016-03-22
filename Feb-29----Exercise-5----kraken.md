@@ -102,8 +102,9 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
         done
 
         # now actually build the database -- at this step, the more RAM the better
-        # you may need to raise the amount available to your biolinux virtual machine
+        # IMPORTANT NOTE: you may need to raise the amount available to your biolinux virtual machine
         # by powering off the virtual machine then adjusting the settings under System->Base Memory
+        # this example should run with 2Gb RAM
 
         # the '--jellyfish-hash-size' switch limits the amount of memory used
         # but it also limits the size of your final database by limiting the number of k-mers it will store
