@@ -15,6 +15,8 @@
 
 <img src="http://www.homolog.us/blogs/wp-content/uploads/2011/08/de-bruijn2.png">
 
+<img src="http://armbrustlab.ocean.washington.edu/files/metagenome.gif">
+
 3. Repeat
 
 <img src="http://image.slidesharecdn.com/120920pacbiolaunchseminar-120920085516-phpapp02/95/combining-pacbio-with-short-read-technology-for-improved-de-novo-genome-assembly-12-728.jpg?cb=1357998168">
