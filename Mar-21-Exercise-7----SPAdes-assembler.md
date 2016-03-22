@@ -42,7 +42,6 @@ The purpose of this exercise is to use the <a href="http://bioinf.spbau.ru/spade
 
         wget http://spades.bioinf.spbau.ru/release3.7.1/SPAdes-3.7.1-Linux.tar.gz
         tar -xzf SPAdes-3.7.1-Linux.tar.gz
-        cd SPAdes-3.7.1-Linux/bin/
 
 2. From within BioLinux, download raw genome sequences from <a href="https://basespace.illumina.com/datacentral">BaseSpace</a>
     - Find the "MiSeq v3: Nextera Mate Pair (12 Bacterial Samples)" sample under Public Data
@@ -51,9 +50,9 @@ The purpose of this exercise is to use the <a href="http://bioinf.spbau.ru/spade
     - Click "<a href="https://basespace.illumina.com/projects/28192231/samples">Samples</a>
     - Click "<a href="https://basespace.illumina.com/sample/32889880/Hp1-lib2-70x">Hp1-lib2-70x</a>
     - Select both samples in the lower right and click "Download Selected" or click on each link and follow the link to "download the raw file"
-    - The samples will be downloaded into `~/Downloads` so move them to your `exercise7` folder  
+    - The samples will probably be downloaded into `~/Downloads` so move them to your `exercise7` folder  
 
-        mv ~/Downloads/Hp1*.gz ~/exercise7/
+            mv ~/Downloads/Hp1*.gz ~/exercise7/
 
 3. Start SPAdes
 
@@ -61,6 +60,7 @@ The purpose of this exercise is to use the <a href="http://bioinf.spbau.ru/spade
         # the -L flag tells screen to write everything it sees to a log file
         # to disconnect from the screen type 'Ctrl-a' then 'd'
         # to reconnect type 'screen -r' at the terminal
+        # if screen quits right when you launch it, something was probably wrong with your command. Trying running it without screen to fix the error.
 
         # SPAdes is a program written in python, we'll call it directly from the installation directory
         # '--careful' tells SPAdes to do error correction. From the manual: "Tries to reduce the number of mismatches and short indels. Also runs MismatchCorrector – a post processing tool, which uses BWA tool (comes with SPAdes)."
@@ -73,7 +73,7 @@ The purpose of this exercise is to use the <a href="http://bioinf.spbau.ru/spade
 4. Visualize the results with <a href="https://rrwick.github.io/Bandage/">Bandage</a>
     - Download Bandage  
 
-            wget https://github.com/rrwick/Bandage/releases/download/v0.7.1/Bandage_Ubuntu_14.04_dynamic_v0.7.1.zip
+            wget https://github.com/rrwick/Bandage/releases/download/v0.7.1/Bandage_Ubuntu_14.04_dynamic_v0.7.1.zip  
             unzip Bandage_Ubuntu_14.04_dynamic_v0.7.1.zip
 
     - Run Bandage  
@@ -81,5 +81,21 @@ The purpose of this exercise is to use the <a href="http://bioinf.spbau.ru/spade
             ./Bandage
 
     - open the example file, 'sample_LastGraph' and test out the program
-    - when SPAdes has finished, load the file '~/exercise7/spades-run1/assembly_graph.fastg'
-    - use the built-in BLAST function to find out what some of the repeat elements are
+
+5. Homework
+    - when SPAdes has finished, load the file '~/exercise7/spades-run1/assembly_graph.fastg' into Bandage
+    - you can zoom in and out by holding control and swiping up and down on the track pad (at least on mine)
+    - notice that ideally we would have one circular genome but in reality we have a complex string of interconnections due to unresolved repeats
+
+    - Go to 'Create/view BLAST search'
+    - Click 'Build BLAST database'
+    - go to your terminal and download the peptide sequences for the reference genome from NCBI  
+
+            wget ftp://ftp.ensemblgenomes.org/pub/bacteria/current/fasta/bacteria_0_collection/helicobacter_pylori_26695/pep/Helicobacter_pylori_26695.GCA_000008525.1.30.pep.all.fa.gz  
+            gunzip Helicobacter_pylori_26695.GCA_000008525.1.30.pep.all.fa.gz
+
+    - Click 'Load from FASTA file' and select Helicobacter_pylori_26695.GCA_000008525.1.30.pep.all.fa
+    - Click 'Run BLAST search' and wait several minutes while it BLASTs away
+    - When it's done, click 'Close' and on the main screen under Graph Display select 'BLAST hits (solid)'
+    - You should see every protein-coding gene on the genome
+
