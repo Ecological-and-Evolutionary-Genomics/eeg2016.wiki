@@ -73,10 +73,11 @@ Overbeek R, Olson R, Pusch GD, et al. The SEED and the Rapid Annotation of micro
 17. Genome data are exported in GenBank, EMBL, GFF3, GTF, Excel and tab-delimited formats.
 
 
+## Exercise 8: Annotate your genome using RAST
 
-- Install MyRAST
+- Install MyRAST, a GUI application that submits your genome to the RAST webserver and outputs the results to your computer, including some built-in visualizations. There are MacOSX and Windows versions, here I use the Ubuntu version for BioLinux 8.
 
-        #but it requires an old package, so we need to add it to our packages list in BioLinux
+        #it requires an old package, so we need to add it to our packages list in BioLinux
         (echo deb http://de.archive.ubuntu.com/ubuntu/ lucid main restricted universe multiverse; echo deb http://de.archive.ubuntu.com/ubuntu/ lucid-updates main restricted universe multiverse; echo deb http://security.ubuntu.com/ubuntu lucid-security main restricted universe multiverse) | sudo sh -c 'cat >>/etc/apt/sources.list'
 
         #then update the sources list
