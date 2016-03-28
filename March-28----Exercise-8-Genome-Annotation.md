@@ -42,9 +42,13 @@ Overbeek R, Olson R, Pusch GD, et al. The SEED and the Rapid Annotation of micro
 
 2. Ab initio ORF calling using GLIMMER3
 
+<img src="http://www.mathworks.com/help/bioinfo/ref/function_seqshoworfs_ex1.gif">
+
 3. Generate an estimate of the 30 closest phylogenetic neighbors using the ORFs
 
 4. Identify the tRNA and rRNA genes
+
+<img src="http://www.bx.psu.edu/~ross/workmg/RNAProcessingCh12_files/image002.png">
 
 5. Identify gene candidates using signature amino-acid k-mers against a database, promote these to Protein Encoding Genes (PEGs)
 
