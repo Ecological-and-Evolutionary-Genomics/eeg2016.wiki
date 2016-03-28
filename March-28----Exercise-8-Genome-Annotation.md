@@ -94,11 +94,11 @@ Overbeek R, Olson R, Pusch GD, et al. The SEED and the Rapid Annotation of micro
         sudo dpkg -i myrast-runtime_1.0-1ubuntu1_amd64.deb
         sudo dpkg -i myrast_33-1ubuntu2_amd64.deb
 
-- run MyRast  
-        myrast
+- run MyRast as `myrast`
 
 - Analyse a genome
   - Click `Process new genome`
   - Find the FASTA output file from your SPAdes assembly: `~/exercise7/spades-run1/misc/assembled_scaffolds.fasta`
   - Click `Start Processing`
+  - Click `View Processed Genome` when it is available after 5-10 minutes
 
