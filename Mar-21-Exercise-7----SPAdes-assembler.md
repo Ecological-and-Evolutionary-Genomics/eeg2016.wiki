@@ -91,7 +91,7 @@ The purpose of this exercise is to use the <a href="http://bioinf.spbau.ru/spade
     - Click 'Build BLAST database'
     - go to your terminal and download the peptide sequences for the reference genome from NCBI  
 
-            wget wget ftp://ftp.ensemblgenomes.org/pub/bacteria/current/fasta/bacteria_0_collection/helicobacter_pylori_26695/pep/Helicobacter_pylori_26695.*.pep.all.fa.gz  
+            wget ftp://ftp.ensemblgenomes.org/pub/bacteria/current/fasta/bacteria_0_collection/helicobacter_pylori_26695/pep/Helicobacter_pylori_26695.*.pep.all.fa.gz  
             gunzip Helicobacter_pylori_26695.*.pep.all.fa.gz
 
     - Click 'Load from FASTA file' and select Helicobacter_pylori_26695.GCA_000008525.1.30.pep.all.fa
