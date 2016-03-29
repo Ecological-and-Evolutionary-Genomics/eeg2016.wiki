@@ -98,3 +98,7 @@ The purpose of this exercise is to use the <a href="http://bioinf.spbau.ru/spade
     - Click 'Run BLAST search' and wait several minutes while it BLASTs away
     - When it's done, click 'Close' and on the main screen under Graph Display select 'BLAST hits (solid)'
     - You should see every protein-coding gene on the genome
+
+    - Find one of the contigs (nodes) that is a repeat -- it will have two links on either end
+    - Click the contig and go to 'Output' -> 'Web BLAST selected nodes' to identify the node
+    - Upload the FASTA sequence of the node and the best BLAST hit to GitHub under `exercise7`
