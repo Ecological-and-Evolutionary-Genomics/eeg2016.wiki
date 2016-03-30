@@ -15,6 +15,7 @@ We will use Phylosift on the metagenome sequences from Exercise 2 to explore the
         # When Phylosift runs for the first time, it downloads a 739 Mb marker database containing 40 universally conserved genes
         # it searches for matches to these genes in your metagenome to make taxonomic identifications
         # it does this in four steps, which can all be run in sequence using the `all` flag
+        # it may take several hours to download the files and run the analysis
 
         # search – execute the database searches and write candidate files
         # align – hmmalign + filtering of poorly aligned sequences
