@@ -28,7 +28,7 @@ the complete list of file outputs is here: <a href="https://phylosift.wordpress.
 
         # visualize the results using `guppy` and `Archaeopteryx`
         # this runs the program `guppy` which redraws the trees using the sub-program `fat`
-        # and outputs them into the current directory as xml files
+        # and outputs them into the current directory with one xml file per marker gene
 
         ./phylosift_v1.0.1/bin/guppy fat PS_temp/SRR1145846_S1_L001_R1_001.fastq/treeDir/*.jplace
 
