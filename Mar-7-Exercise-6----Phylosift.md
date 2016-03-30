@@ -26,8 +26,16 @@ We will use Phylosift on the metagenome sequences from Exercise 2 to explore the
 the complete list of file outputs is here: <a href="https://phylosift.wordpress.com/tutorials/phylosift-outputs/">https://phylosift.wordpress.com/tutorials/phylosift-outputs/</a>
 
         # visualize the results using `guppy` and `Archaeopteryx`
+        # this runs the program `guppy` which redraws the trees using the sub-program `fat`
+        # and outputs them into the current directory as xml files
 
-        ./phylosift_v1.0.1/bin/guppy fat –out-dir guppy-out <path to output file pplacer_file.jplace>
+        ./phylosift_v1.0.1/bin/guppy fat PS_temp/SRR1145846_S1_L001_R1_001.fastq/treeDir/*.jplace
+
+        # to visualize them, open `Archaeopteryx`
+        archaeopteryx
+
+        # Go to `File`->`Read tree from file` and select one of your xml files from `~/exercise6/`
+        # then select `Colorize Branches` and `Use Branch Widths` to see the distribution of hits that Phylosift found in the metagenome
 
 ## Homework
 
