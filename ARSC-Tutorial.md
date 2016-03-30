@@ -1,5 +1,3 @@
-- keep track of your job numbers
-
 - login to pacman
 
         ssh user@pacman.arsc.edu
@@ -13,7 +11,7 @@
 
         nano <job name>
 
-- to submit job, returns job number
+- to submit job, returns job number (keep track of job number, you may need it for other things)
 
         qsub <job name>
 
