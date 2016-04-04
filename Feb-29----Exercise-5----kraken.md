@@ -104,7 +104,6 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
         # now actually build the database -- at this step, the more RAM the better
         # IMPORTANT NOTE: you may need to raise the amount available to your biolinux virtual machine
         # by powering off the virtual machine then adjusting the settings under System->Base Memory
-        # this example should run with 2Gb RAM
 
         # the '--jellyfish-hash-size' switch limits the amount of memory used
         # but it also limits the size of your final database by limiting the number of k-mers it will store
@@ -121,9 +120,17 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
         # which allows Kraken to exploit the CPU cache. Changing the value of M can significantly affect the speed
         # of Kraken, and neither increasing or decreasing M will guarantee faster or slower speed.
 
+        # this example should (but apparently doesn't?) run with 2Gb RAM
         # it should take about 10 minutes to build
+
+        # if more than 4Gb RAM
         ./kraken-0.10.5-beta/kraken-build --build --db eeg2016 --jellyfish-hash-size 10M --max-db-size 1 --work-on-disk --minimizer-len 13
+
+        # if less than 4Gb RMA
+        ./kraken-0.10.5-beta/kraken-build --build --db eeg2016 --jellyfish-hash-size 5M --max-db-size 0.5 --work-on-disk --minimizer-len 12
  
+
+
 4. Run kraken against your custom database (finally!)
 
         ./kraken-0.10.5-beta/kraken --db eeg2016 ./../exercise2/SRR1145846_S1_L001_R1_001.fastq --output kraken_output.csv
