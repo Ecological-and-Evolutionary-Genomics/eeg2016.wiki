@@ -20,7 +20,7 @@ The goal of this exercise is to make a Galaxy workflow to find Thaumarchaeal pro
   - RAST
 
 3. find archaeal proteins in the metagenome using DIAMOND within Galaxy
-  - ? translate nucleic acid sequences to amino acid sequences
+  - ? if necessary, translate nucleic acid sequences to amino acid sequences
   - use makedb to make diamond database from archaeal genomes
   - use diamond alignment tool to search for archaeal proteins in metagenomic reads
   - parse output file to obtain list of unique archaeal protein accessions
