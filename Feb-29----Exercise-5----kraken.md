@@ -47,7 +47,9 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
         # 'wget -nd' flattens the directory structure (doesn't make directories)
         # 'wget -A <extension>' only downloads those files that have the given <extension>  
 
-        wget -r -nd -A dna.genome.fa.gz ftp://ftp.ensemblgenomes.org/pub/bacteria/current/fasta/bacteria_0_collection
+        # changed from '/current/' to '/release-30/' due to a change in format from GCA accessions to ASM accessions
+
+        wget -r -nd -A dna.genome.fa.gz ftp://ftp.ensemblgenomes.org/pub/bacteria/release-30/fasta/bacteria_0_collection
         gunzip *.gz
 
         # kraken likes to have its FASTA files a certain way which includes the taxonomy id
