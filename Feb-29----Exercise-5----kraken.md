@@ -147,4 +147,4 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
 
 5. Now run kraken on BaseSpace against the MiniKraken database
 
-6. Compare the results... how many classified versus unclassified? How do the phylogenetic distributions compare? Make a chart comparining the diversity in the two outputs.
+6. Compare the results... how many classified versus unclassified? How do the phylogenetic distributions compare? Make a chart comparing the diversity in the two outputs.
