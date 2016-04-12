@@ -78,6 +78,9 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
         # ${var%SubStr*}  # will drop part of string from last occur of `SubStr` to the end
         # ${var%%SubStr*} # will drop part of string from first occur of `SubStr` to the end
 
+        # run this on the command line, outputs a script `sub_script.sed`
+
+        rm sub_script.sed
         while read line; do 
           gca=${line#*|}
           gi=${line%|*}
@@ -86,7 +89,7 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
         printf "s/ /_/g\n" >> sub_script.sed
         printf "s/:/|/g\n" >> sub_script.sed
 
-        # 4) run the sed script on each genome to actually do the replacement
+        # 4) run the `sub_script.sed` script on each genome to actually do the replacement
 
         for fafile in *.fa; do
           sed -f sub_script.sed $fafile > $fafile.fna
