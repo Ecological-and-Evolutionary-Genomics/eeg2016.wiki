@@ -4,7 +4,7 @@ https://usegalaxy.org/root
 
 https://test.galaxyproject.org/
 
-The goal of this exercise is to make a Galaxy workflow to find Archaeal proteins in a metagenomic sample using ~~DIAMOND~~ VSEARCH. (oops, diamond is currently broken within Galaxy)
+The goal of this exercise is to make a Galaxy workflow to find Archaeal proteins in a metagenomic sample using ~~DIAMOND~~ VSEARCH. (sigh, diamond is currently broken within Galaxy)
 
 1. download metagenome 
   - NCBI-SRA
@@ -22,8 +22,8 @@ The goal of this exercise is to make a Galaxy workflow to find Archaeal proteins
 3. find archaeal proteins in the metagenome using ~~DIAMOND~~ VSEARCH within Galaxy
   - upload genomes and metagenome to Galaxy
   - ? if necessary, convert from FASTQ to FASTA (there are 2 converters, but only 1 seems to work)
-  - ? if necessary, translate nucleic acid sequences to amino acid sequences
-~~  - use makedb to make diamond database from archaeal genomes ~~
+  - ? if necessary, translate nucleic acid sequences to amino acid sequences  
+  ~~- use makedb to make diamond database from archaeal genomes~~
   - use ~~diamond~~ vsearch alignment tool to search for archaeal proteins in metagenomic reads
   - parse output file to obtain list of unique archaeal protein accessions
 
