@@ -36,3 +36,4 @@ The goal of this exercise is to make a Galaxy workflow to find Archaeal proteins
     - the tools are particular about what file formats they take, make sure the uploads, inputs, and outputs match
     - to connect two boxes, drag from the output arrow of one to the input arrow of the next step
     - click the cog in the upper right to save and run the workflow
+    - for future workflows, you can 'Extract a Workflow' from your Galaxy history automatically
