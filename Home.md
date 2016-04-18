@@ -26,7 +26,7 @@
 - using BLAST and DIAMOND
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-22----Exercise-4-----BLAST-and-DIAMOND>
 
-### Genomics
+### Genome sequencing
 - genome assembly with SPAdes  
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Mar-21-Exercise-7----SPAdes-assembler>  
 - genome annotation with RAST  
