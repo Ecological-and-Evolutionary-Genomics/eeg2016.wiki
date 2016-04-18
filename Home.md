@@ -32,14 +32,14 @@
 - genome annotation with RAST  
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/March-28----Exercise-8-Genome-Annotation>  
 
-### Taxonomic identification of short reads  
+### Taxonomic identification  
 - theoretical background
  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-29----Taxonomic-identification-of-short-reads>
 - from metagenomes, with conserved core genes using Phylosift 
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Mar-7-Exercise-6----Phylosift>
 - from metagenomes, with k-mers using kraken
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-29----Exercise-5----kraken>
-- from amplicon sequencing, with mothur 
+- from amplicon sequencing of ribosomal RNA genes, with mothur 
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-8---Exercise-3-mothur>
 
 
