@@ -1,20 +1,62 @@
 ## Gene Expression
 
-- Transcriptomics, RNA-Seq, metatranscriptomics
+- e.g. transcriptomics, RNA-Seq, metatranscriptomics
+
+![](http://www.nature.com/nrg/journal/v12/n10/images/nrg3068-f1.jpg)
+
+![](https://www.google.com/url?sa=i&rct=j&q=&esrc=s&source=images&cd=&ved=0ahUKEwibxrefqJnMAhUJLmMKHaX8C7oQjRwIBw&url=http%3A%2F%2Fwww.nature.com%2Fnbt%2Fjournal%2Fv28%2Fn5%2Ffull%2Fnbt0510-421.html&psig=AFQjCNE5XUlROtgVTrVMkY1DfZUdRj0Vkw&ust=1461107619902818)
+
+### Goal
+
+The goal of this exercise is to align sequences from a metatranscriptomics experiment against a bacterial reference genome to identify and visualize expressed genes. We will use BioLinux as a base.
 
 ### Data
+## Get Metatranscriptome sequences
 - download metatranscriptomic data from MG-RAST
   - from the `Browse Metagenomes` page, filter for `Sequencing Type` -> `MT` (for metatranscriptome)
   - click the `...` to open the `show/hide columns` box, and check `Sequencing Method`, then filter on `Sequencing Method` -> `Illumina`
-  - select a metatranscriptomics project to analyze, e.g. [oil-contaminated forest soils](http://metagenomics.anl.gov/metagenomics.cgi?page=MetagenomeProject&project=3266)
-  - select a sample within the project to work on, e.g. [http://metagenomics.anl.gov/metagenomics.cgi?page=MetagenomeOverview&metagenome=4512569.3](4512569.3)
-  - scroll down to the section called `Taxonomic Hits Distribution` and find the `genus` pie chart
-  - click on a genus of interest, e.g. 
+  - select a metatranscriptomics project to analyze, e.g. [NEON soils](http://metagenomics.anl.gov/?page=MetagenomeProject&project=3546) or [oil-contaminated forest soils](http://metagenomics.anl.gov/metagenomics.cgi?page=MetagenomeProject&project=3266)
+  - select a sample within the project to work on, e.g. [4514486.3](http://metagenomics.anl.gov/?page=MetagenomeOverview&metagenome=4514486.3) or [http://metagenomics.anl.gov/metagenomics.cgi?page=MetagenomeOverview&metagenome=4512569.3](4512569.3)
+  - scroll down to the `Taxonomic Hits Distribution` section, and make note of one of the more common genera found in the sample (you'll use this below)
+  - click the `Download` link and find the file under the `Screening` header and download the file by clicking the `DNA` box amd save it to your `exercise11` folder
 
-### Bowtie
+## Get reference genome
+  - for the common genus found above, go to NCBI RefSeq and download the FASTA-formatted genome sequence of a representative member of that genus to your `exercise11` folder
+  - you can do this by finding the genome sequence, going to `Send` -> `Complete Record` -> `FASTA` -> `Create File`
+ 
+### Bowtie2
 
-### DESeq
+- first, make an index file for your genome sequence
+
+        # 'sequence.txt' is the FASTA nucleotide file for your reference genome
+        # 'reference_genome' is the name of the index file to output
+
+        bowtie2-build sequence.txt reference_genome
+
+- then run bowtie2
+
+        # '-t' shows the timing of the analysis
+        # '--very-sensitive-local' allows local alignment and gaps to occur between reference and reads
+        # '-x reference_genome' tells bowtie2 where the reference index file is at
+        # '-U mgm4514486.3.299.screen.passed.fastq' tells bowtie2 that I'm giving it an Unpaired fastq file containing the reads to map
+        # '-S output.sam' specifies the output file in SAM format
+
+        bowtie2 -t --very-sensitive-local -x reference_genome -U mgm4514486.3.299.screen.passed.fastq -S output.sam
+
+- post-process the sam file
+
+        samtools view -b -S output.sam > output.bam
+        samtools sort output.bam output.sorted
+        samtools index output.sorted.bam
 
 ### IGV
 
-### 
+- register to use Integrative Genomics Viewer from the Broad Institute: <https://www.broadinstitute.org/igv/?q=registration>
+- download or launch the program from the web page using Java Web Start <http://data.broadinstitute.org/igv/projects/current/igv.jnlp>
+- load your genome sequence `sequence.fasta`
+- load your sorted BAM file `output.sorted.bam`
+- scroll through the genome and find locations where many reads map to the same region
+
+
+
+### DESeq
