@@ -7,11 +7,13 @@
 
   - Next-generation transcriptome assembly, Jeffrey A. Martin and Zhong Wang, <http://www.nature.com/nrg/journal/v12/n10/full/nrg3068.html>
 
+
+![](http://www.nature.com/nbt/journal/v28/n5/images/nbt0510-421-F1.gif)
+
 ![](http://www.nature.com/nrg/journal/v12/n10/images/nrg3068-f1.jpg)
 
 ![](http://www.nature.com/nrg/journal/v12/n10/images/nrg3068-f2.jpg)
 
-![](http://www.nature.com/nbt/journal/v28/n5/images/nbt0510-421-F1.gif)
 
 ### Goal
 
