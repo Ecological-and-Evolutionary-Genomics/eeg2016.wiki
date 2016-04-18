@@ -4,7 +4,9 @@
 
 ![](http://www.nature.com/nrg/journal/v12/n10/images/nrg3068-f1.jpg)
 
-![](https://www.google.com/url?sa=i&rct=j&q=&esrc=s&source=images&cd=&ved=0ahUKEwibxrefqJnMAhUJLmMKHaX8C7oQjRwIBw&url=http%3A%2F%2Fwww.nature.com%2Fnbt%2Fjournal%2Fv28%2Fn5%2Ffull%2Fnbt0510-421.html&psig=AFQjCNE5XUlROtgVTrVMkY1DfZUdRj0Vkw&ust=1461107619902818)
+![](http://www.nature.com/nrg/journal/v12/n10/images/nrg3068-f2.jpg)
+
+![](http://www.nature.com/nbt/journal/v28/n5/images/nbt0510-421-F1.gif)
 
 ### Goal
 
