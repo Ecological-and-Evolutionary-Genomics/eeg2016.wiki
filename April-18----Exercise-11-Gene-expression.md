@@ -20,7 +20,7 @@
 The goal of this exercise is to align sequences from a metatranscriptomics experiment against a bacterial reference genome to identify and visualize expressed genes. We will use BioLinux as a base.
 
 ### Data
-## Get Metatranscriptome sequences
+#### Get Metatranscriptome sequences
 - download metatranscriptomic data from MG-RAST
   - from the `Browse Metagenomes` page, filter for `Sequencing Type` -> `MT` (for metatranscriptome)
   - click the `...` to open the `show/hide columns` box, and check `Sequencing Method`, then filter on `Sequencing Method` -> `Illumina`
