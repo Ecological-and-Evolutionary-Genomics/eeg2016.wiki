@@ -1,4 +1,4 @@
-Ecological and Evolutionary Genomics 2016
+## Ecological and Evolutionary Genomics 2016
 
 ### Bash shell and command line environment
 - using BioLinux
@@ -9,20 +9,18 @@ Ecological and Evolutionary Genomics 2016
 
  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-23---Exercise-1>
 
-### Version control using Github
-
- - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-23---Intro-to-Github>
-
 ### Working in the cloud
-- using BaseSpace
+- using Github for version control
+ - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-23---Intro-to-Github>
+- using BaseSpace for sequence analysis and storage
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-1---BaseSpace-Apps>  
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-25---Into-to-BaseSpace>  
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-25-Exercise-2>  
 - using IMG and MG-RAST for comparative genomics and metagenomics
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/April-6----Exercise-9-IMG---MG-RAST>  
-- using Galaxy  
+- using Galaxy for comparative genomics and metagenomics
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/April-9----Exercise-10-Galaxy>  
-- using the Arctic Region Supercomputing Center   
+- using the Arctic Region Supercomputing Center for taxonomic identification of short reads
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/ARSC-Tutorial>  
 
 ### Similarity searching
