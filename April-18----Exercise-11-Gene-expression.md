@@ -29,7 +29,7 @@ The goal of this exercise is to align sequences from a metatranscriptomics exper
   - scroll down to the `Taxonomic Hits Distribution` section, and make note of one of the more common genera found in the sample (you'll use this below)
   - click the `Download` link and find the file under the `Screening` header and download the file by clicking the `DNA` box amd save it to your `exercise11` folder
 
-## Get reference genome
+#### Get reference genome
   - for the common genus found above, go to NCBI RefSeq and download the FASTA-formatted genome sequence of a representative member of that genus to your `exercise11` folder
   - you can do this by finding the genome sequence, going to `Send` -> `Complete Record` -> `FASTA` -> `Create File`
  
