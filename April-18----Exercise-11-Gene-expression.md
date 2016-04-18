@@ -65,7 +65,4 @@ The goal of this exercise is to align sequences from a metatranscriptomics exper
 - load your genome sequence `sequence.fasta`
 - load your sorted BAM file `output.sorted.bam`
 - scroll through the genome and find locations where many reads map to the same region
-
-
-
-### DESeq
+- identify the genes
