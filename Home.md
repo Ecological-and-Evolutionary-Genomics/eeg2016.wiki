@@ -26,23 +26,21 @@
 - using BLAST and DIAMOND
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-22----Exercise-4-----BLAST-and-DIAMOND>
 
+### Taxonomic identification  
+- theoretical background
+ - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-29----Taxonomic-identification-of-short-reads>
+- from amplicon sequencing of ribosomal RNA genes, with mothur 
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-8---Exercise-3-mothur>
+- from metagenomes, with k-mers using kraken
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-29----Exercise-5----kraken>
+- from metagenomes, with conserved core genes using Phylosift 
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Mar-7-Exercise-6----Phylosift>
+
 ### Genome sequencing
 - genome assembly with SPAdes  
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Mar-21-Exercise-7----SPAdes-assembler>  
 - genome annotation with RAST  
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/March-28----Exercise-8-Genome-Annotation>  
-
-### Taxonomic identification  
-- theoretical background
- - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-29----Taxonomic-identification-of-short-reads>
-- from metagenomes, with conserved core genes using Phylosift 
-  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Mar-7-Exercise-6----Phylosift>
-- from metagenomes, with k-mers using kraken
-  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-29----Exercise-5----kraken>
-- from amplicon sequencing of ribosomal RNA genes, with mothur 
-  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-8---Exercise-3-mothur>
-
-
 
 
 
