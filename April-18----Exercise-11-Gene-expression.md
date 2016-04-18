@@ -37,8 +37,8 @@ The goal of this exercise is to align sequences from a metatranscriptomics exper
 
 - first, make an index file for your genome sequence
 
-        # 'sequence.txt' is the FASTA nucleotide file for your reference genome
-        # 'reference_genome' is the name of the index file to output
+        # where 'sequence.fasta' is the FASTA nucleotide file for your reference genome
+        # and 'reference_genome' is the name of the index file to output
 
         bowtie2-build sequence.txt reference_genome
 
