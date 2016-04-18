@@ -1,21 +1,18 @@
 ## Ecological and Evolutionary Genomics 2016
 
 ### Bash shell and command line environment
-- using BioLinux
-
+- using BioLinux  
  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-19-Intro-to-BioLinux>
-
-- bash scripting
-
+- bash scripting  
  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-23---Exercise-1>
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-25-Exercise-2>  
 
 ### Working in the cloud
 - using Github for version control
  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-23---Intro-to-Github>
 - using BaseSpace for sequence analysis and storage
-  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-1---BaseSpace-Apps>  
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-25---Into-to-BaseSpace>  
-  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-25-Exercise-2>  
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-1---BaseSpace-Apps>  
 - using IMG and MG-RAST for comparative genomics and metagenomics
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/April-6----Exercise-9-IMG---MG-RAST>  
 - using Galaxy for comparative genomics and metagenomics
@@ -24,8 +21,8 @@
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/ARSC-Tutorial>  
 
 ### Similarity searching
-- <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-22----similarity-searching>
-
+- theoretical background
+ - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-22----similarity-searching>
 - using BLAST and DIAMOND
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-22----Exercise-4-----BLAST-and-DIAMOND>
 
@@ -36,8 +33,8 @@
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/March-28----Exercise-8-Genome-Annotation>  
 
 ### Taxonomic identification of short reads  
-- <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-29----Taxonomic-identification-of-short-reads>
-
+- theoretical background
+ - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-29----Taxonomic-identification-of-short-reads>
 - from metagenomes, with conserved core genes using Phylosift 
   - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Mar-7-Exercise-6----Phylosift>
 - from metagenomes, with k-mers using kraken
