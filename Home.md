@@ -2,47 +2,50 @@ Ecological and Evolutionary Genomics 2016
 
 ### Bash shell and command line environment
 - using BioLinux
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-19-Intro-to-BioLinux>
+
+ - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-19-Intro-to-BioLinux>
 
 - bash scripting
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-23---Exercise-1>
+
+ - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-23---Exercise-1>
 
 ### Version control using Github
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-23---Intro-to-Github>
+
+ - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-23---Intro-to-Github>
 
 ### Working in the cloud
 - using BaseSpace
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-1---BaseSpace-Apps>  
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-25---Into-to-BaseSpace>  
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-25-Exercise-2>  
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-1---BaseSpace-Apps>  
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-25---Into-to-BaseSpace>  
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-25-Exercise-2>  
 - using IMG and MG-RAST for comparative genomics and metagenomics
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/April-6----Exercise-9-IMG---MG-RAST>  
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/April-6----Exercise-9-IMG---MG-RAST>  
 - using Galaxy  
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/April-9----Exercise-10-Galaxy>  
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/April-9----Exercise-10-Galaxy>  
 - using the Arctic Region Supercomputing Center   
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/ARSC-Tutorial>  
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/ARSC-Tutorial>  
 
 ### Similarity searching
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-22----similarity-searching>
+- <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-22----similarity-searching>
 
 - using BLAST and DIAMOND
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-22----Exercise-4-----BLAST-and-DIAMOND>
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-22----Exercise-4-----BLAST-and-DIAMOND>
 
 ### Genomics
 - genome assembly with SPAdes  
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Mar-21-Exercise-7----SPAdes-assembler>  
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Mar-21-Exercise-7----SPAdes-assembler>  
 - genome annotation with RAST  
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/March-28----Exercise-8-Genome-Annotation>  
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/March-28----Exercise-8-Genome-Annotation>  
 
 ### Taxonomic identification of short reads  
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-29----Taxonomic-identification-of-short-reads>
+- <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-29----Taxonomic-identification-of-short-reads>
 
 - from metagenomes, with conserved core genes using Phylosift 
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Mar-7-Exercise-6----Phylosift>
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Mar-7-Exercise-6----Phylosift>
 - from metagenomes, with k-mers using kraken
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-29----Exercise-5----kraken>
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-29----Exercise-5----kraken>
 - from amplicon sequencing, with mothur 
-    <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-8---Exercise-3-mothur>
+  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Feb-8---Exercise-3-mothur>
 
 
 
