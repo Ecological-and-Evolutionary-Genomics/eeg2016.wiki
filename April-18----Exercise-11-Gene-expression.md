@@ -2,10 +2,10 @@
 
 - e.g. transcriptomics, RNA-Seq, metatranscriptomics
 
-- references:
-Advancing RNA-Seq analysis, Brian J Haas and Michael C Zody, <http://www.nature.com/nbt/journal/v28/n5/full/nbt0510-421.html>
+- references:  
+  - Advancing RNA-Seq analysis, Brian J Haas and Michael C Zody, <http://www.nature.com/nbt/journal/v28/n5/full/nbt0510-421.html>
 
-Next-generation transcriptome assembly, Jeffrey A. Martin and Zhong Wang, <http://www.nature.com/nrg/journal/v12/n10/full/nrg3068.html>
+  - Next-generation transcriptome assembly, Jeffrey A. Martin and Zhong Wang, <http://www.nature.com/nrg/journal/v12/n10/full/nrg3068.html>
 
 ![](http://www.nature.com/nrg/journal/v12/n10/images/nrg3068-f1.jpg)
 
