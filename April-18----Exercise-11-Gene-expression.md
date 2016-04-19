@@ -72,10 +72,20 @@ The goal of this exercise is to align sequences from a metatranscriptomics exper
 
         bowtie2 -t --very-sensitive-local -x reference_genome -U metatranscriptome.fastq -S output.sam
 
-- post-process the sam file
+- post-process the sam file using samtools
+
+        # convert the SAM to a BAM using `samtools view`
+        # option '-b' tells it to output BAM file
+        # option '-S' tells it the input is a SAM file
 
         samtools view -b -S output.sam > output.bam
+
+        # IGV wants a sorted BAM file, so we sort it
+
         samtools sort output.bam output.sorted
+
+        # IGV wants an indexed sorted BAM file, so we index it
+
         samtools index output.sorted.bam
 
 ### IGV
@@ -83,6 +93,7 @@ The goal of this exercise is to align sequences from a metatranscriptomics exper
 - register to use Integrative Genomics Viewer from the Broad Institute: <https://www.broadinstitute.org/igv/?q=registration>
 - download or launch the program from the web page using Java Web Start <http://data.broadinstitute.org/igv/projects/current/igv.jnlp>
 - load your genome sequence `sequence.fasta`
+    - if you decide to run bowtie against another reference sequence, you may need to delete the sequence.fasta.fai file that IGV creates when it loads the first time
 - load your sorted BAM file `output.sorted.bam`
 - scroll through the genome and find locations where many reads map to the same region
 - identify the genes
