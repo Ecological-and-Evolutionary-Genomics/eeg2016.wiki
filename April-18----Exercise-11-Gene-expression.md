@@ -44,6 +44,7 @@ The goal of this exercise is to align sequences from a metatranscriptomics exper
 
   - download the GFF3 file, which contains the annotations e.g. [GCF_000014905.1_ASM1490v1_genomic.gff.gz](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/Candidatus_Solibacter_usitatus/representative/GCF_000014905.1_ASM1490v1/GCF_000014905.1_ASM1490v1_genomic.gff.gz)  
   - gunzip it: `gunzip GCF_000014905.1_ASM1490v1_genomic.gff.gz`
+  - rename it so IGV will understand it: `mv GCF_000014905.1_ASM1490v1_genomic.gff GCF_000014905.1_ASM1490v1_genomic.gff3`
 
 ### Bowtie2
 
@@ -92,8 +93,13 @@ The goal of this exercise is to align sequences from a metatranscriptomics exper
 
 - register to use Integrative Genomics Viewer from the Broad Institute: <https://www.broadinstitute.org/igv/?q=registration>
 - download or launch the program from the web page using Java Web Start <http://data.broadinstitute.org/igv/projects/current/igv.jnlp>
-- load your genome sequence `sequence.fasta`
-    - if you decide to run bowtie against another reference sequence, you may need to delete the sequence.fasta.fai file that IGV creates when it loads the first time
-- load your sorted BAM file `output.sorted.bam`
+
+- go to `Genomes` -> `Create .genome file`
+- select your FASTA .fna file (e.g. GCF_000014905.1_ASM1490v1_genomic.fna) and give it a name and unique identifier
+- select your .gff3 file (e.g. GCF_000014905.1_ASM1490v1_genomic.gff3) under `Gene file` and click `OK`
+- IGV will load your genome sequence
+    - if you decide to run bowtie against another reference sequence, you may need to delete the *.fai file that IGV creates when it loads the first time
+- load your sorted BAM file `output.sorted.bam` under `File` -> `Load from file`
 - scroll through the genome and find locations where many reads map to the same region
-- identify the genes
+- identify the genes by clicking on the `Gene` track at the bottom
+- do `head -n 1000 output.sam > YourName.sam` and upload `YourName.sam` to GitHub under `Exercise11` 
