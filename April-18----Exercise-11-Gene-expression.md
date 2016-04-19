@@ -30,27 +30,47 @@ The goal of this exercise is to align sequences from a metatranscriptomics exper
   - click the `Download` link and find the file under the `Screening` header and download the file by clicking the `DNA` box amd save it to your `exercise11` folder
 
 #### Get reference genome
-  - for the common genus found above, go to NCBI RefSeq and download the FASTA-formatted genome sequence of a representative member of that genus to your `exercise11` folder
-  - you can do this by finding the genome sequence, going to `Send` -> `Complete Record` -> `FASTA` -> `Create File`
- 
+  - download the genome sequence of a representative member of your noted genus to your `exercise11` folder
+
+  - ~~you can do this by finding the genome sequence in NCBI Refseq, going to `Send` -> `Complete Record` -> `FASTA` -> `Create File`~~ --> changed instructions to FTP site so we can also download the GFF file at the same time
+
+  - go to the NCBI RefSeq ftp site: <ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/>
+  - find your organism of interest, e.g. [Candidatus_Solibacter_usitatus](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/Candidatus_Solibacter_usitatus)
+  - if there is a `representative` folder, go to it, e.g. [representative](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/Candidatus_Solibacter_usitatus/representative/)
+  - click the link to the representative assembly, e.g. [GCF_000014905.1_ASM1490v1](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/Candidatus_Solibacter_usitatus/representative/GCF_000014905.1_ASM1490v1)
+
+  - download the FASTA nucleotide file, e.g. [GCF_000014905.1_ASM1490v1_genomic.fna.gz](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/Candidatus_Solibacter_usitatus/representative/GCF_000014905.1_ASM1490v1/GCF_000014905.1_ASM1490v1_genomic.fna.gz)  
+  - gunzip it:  `gunzip GCF_000014905.1_ASM1490v1_genomic.fna.gz`
+
+  - download the GFF3 file, which contains the annotations e.g. [GCF_000014905.1_ASM1490v1_genomic.gff.gz](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/Candidatus_Solibacter_usitatus/representative/GCF_000014905.1_ASM1490v1/GCF_000014905.1_ASM1490v1_genomic.gff.gz)  
+  - gunzip it: `gunzip GCF_000014905.1_ASM1490v1_genomic.gff.gz`
+
 ### Bowtie2
 
 - first, make an index file for your genome sequence
 
-        # where 'sequence.fasta' is the FASTA nucleotide file for your reference genome
-        # and 'reference_genome' is the name of the index file to output
+        # make soft links from your original files so we can keep the filenames consistent
+        # 'GCF_000014905.1_ASM1490v1_genomic.fna' is the FASTA nucleotide file for my reference genome
+        # 'mgm4514486.3.299.screen.passed.fastq' is the FASTQ file for my metatranscriptome
+
+        ln -s GCF_000014905.1_ASM1490v1_genomic.fna sequence.fasta
+        ln -s mgm4514486.3.299.screen.passed.fastq metatranscriptome.fastq
+
+        # now build the Burrows-Wheeler Transform index file using bowtie
+        # 'reference_genome' is the name of the index file to output
 
         bowtie2-build sequence.fasta reference_genome
+        bowtie2-build  reference_genome
 
 - then run bowtie2
 
         # '-t' shows the timing of the analysis
         # '--very-sensitive-local' allows local alignment and gaps to occur between reference and reads
         # '-x reference_genome' tells bowtie2 where the reference index file is at
-        # '-U mgm4514486.3.299.screen.passed.fastq' tells bowtie2 that I'm giving it an Unpaired fastq file containing the reads to map
+        # '-U metatranscriptome.fastq' tells bowtie2 that I'm giving it an Unpaired fastq file containing the reads to map
         # '-S output.sam' specifies the output file in SAM format
 
-        bowtie2 -t --very-sensitive-local -x reference_genome -U mgm4514486.3.299.screen.passed.fastq -S output.sam
+        bowtie2 -t --very-sensitive-local -x reference_genome -U metatranscriptome.fastq -S output.sam
 
 - post-process the sam file
 
