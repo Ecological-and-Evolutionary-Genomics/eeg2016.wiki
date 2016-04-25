@@ -61,7 +61,6 @@ The goal of this exercise is to align sequences from a metatranscriptomics exper
         # 'reference_genome' is the name of the index file to output
 
         bowtie2-build sequence.fasta reference_genome
-        bowtie2-build  reference_genome
 
 - then run bowtie2
 
