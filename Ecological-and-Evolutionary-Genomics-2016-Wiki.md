@@ -1,5 +1,3 @@
-## Ecological and Evolutionary Genomics 2016
-
 ### Bash shell and command line environment
 - using BioLinux  
  - <https://github.com/Ecological-and-Evolutionary-Genomics/eeg2016/wiki/Jan-19-Intro-to-BioLinux>
