@@ -29,6 +29,8 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
 
 2. Download some genome sequences. There are two major databases that for the most part contain the same stuff but often formatted in different ways. The US version (Genbank/NCBI) is often harder to deal with/less intuitive than the European version (EBI/EMBL), so it's usually good to check out both before deciding which one to incorporate into your analysis.
 
+Here is an example of someone doing it another way: http://www.opiniomics.org/building-a-kraken-database-with-new-ftp-structure-and-no-gi-numbers/
+
         cd ~/exercise5  
         mkdir genomes
         cd genomes
@@ -47,7 +49,7 @@ In this exercise you will use kraken to taxonomically identify metagenomic reads
         # 'wget -nd' flattens the directory structure (doesn't make directories)
         # 'wget -A <extension>' only downloads those files that have the given <extension>  
 
-        # changed from '/current/' to '/release-30/' due to a change in format from GCA accessions to ASM accessions
+        # NOTE: changed from '/current/' to '/release-30/' due to a change in format from GCA accessions to ASM accessions
 
         wget -r -nd -A dna.genome.fa.gz ftp://ftp.ensemblgenomes.org/pub/bacteria/release-30/fasta/bacteria_0_collection
         gunzip *.gz
